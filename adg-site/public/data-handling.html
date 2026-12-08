@@ -33,6 +33,8 @@
     .numb{display:grid;place-items:center;height:2rem;width:2rem;flex:none;border-radius:999px;color:#fff;font-weight:800;font-size:.85rem;background:var(--dc)}
     .hero-grid{background-image:linear-gradient(#eef1fe 1px,transparent 1px),linear-gradient(90deg,#eef1fe 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%)}
     .hero-sq{position:absolute;border-radius:6px;background:#dfe5fb}
+    .pii{background:#fde68a;border-radius:3px;padding:0 .18em;color:#78350f}
+    .tok{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--dc-l);color:var(--dc-d);border-radius:4px;padding:.04em .4em;font-size:.82em;font-weight:600}
   </style>
 </head>
 <body id="top" class="bg-slate-50 text-slate-700 antialiased">
@@ -93,6 +95,28 @@
         <p class="text-xs font-bold uppercase tracking-wide" style="color:var(--dc-d)">Why this matters</p>
         <p class="mt-2 text-slate-700">A typical broker hands your data to some other company to get it ready, and can't really tell you what happens to it after that. <b>We do the work ourselves, start to finish</b>, and we keep a record that shows what we did to every record, proves what we took out, and confirms what we did not keep.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- DE-IDENTIFICATION: BEFORE / AFTER -->
+  <section class="border-t border-slate-200 bg-slate-50 py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">De-identified and confidential</p>
+        <h2 class="font-serif-display mt-4 text-3xl leading-tight text-brand-950 sm:text-5xl">De-identified data,<br class="hidden sm:block" /> protected by NDA.</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">Through a multi-step review, customer, employee, and partner details are redacted before anything leaves your environment, so a buyer licenses the work and not the people. A mutual NDA covers you from the first conversation, and we do not name your company publicly.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">In your records</p>
+          <p class="font-serif-display mt-5 text-lg leading-relaxed text-slate-800 sm:text-xl">Closed the renewal with <span class="pii">Northwind Freight</span> after the escalation. <span class="pii">Dana Ruiz</span> traced it to the rate table from <span class="pii">Atlas Carriers</span>. Looping in <span class="pii">maria.s@yourco.com</span> for the handoff. Next time we flag the rate change before the invoice run.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-100 p-6 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">What a buyer receives</p>
+          <p class="font-serif-display mt-5 text-lg leading-relaxed text-slate-800 sm:text-xl">Closed the renewal with <span class="tok">CUSTOMER-031</span> after the escalation. <span class="tok">EMPLOYEE-118</span> traced it to the rate table from <span class="tok">PARTNER-007</span>. Looping in <span class="tok">EMAIL-019</span> for the handoff. Next time we flag the rate change before the invoice run.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-center text-xs text-slate-400">Illustrative example. Names, companies, and codes are fictional.</p>
     </div>
   </section>
 
