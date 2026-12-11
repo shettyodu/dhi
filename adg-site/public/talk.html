@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk to us — Asset Data Group</title>
+  <meta name="description" content="Chat with Asset Data Group's AI intake assistant. Answer a few quick questions about your operational data and a specialist will follow up — no upload, no upfront cost, you keep ownership." />
+  <meta property="og:url" content="https://assetdatagrp.com/talk" />
+  <meta property="og:title" content="Talk to us — Asset Data Group" />
+  <meta property="og:description" content="Chat with our AI intake assistant about commercializing your operational data. A specialist follows up." />
+  <link rel="canonical" href="https://assetdatagrp.com/talk" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://assetdatagrp.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talk to us — Asset Data Group" />
+  <meta name="twitter:description" content="Chat with our AI intake assistant about commercializing your operational data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261109" />
+  <style>
+    body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:Montserrat,Inter,sans-serif}
+    .font-serif-display{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+    :root{--dc:#3651e7;--dc-d:#2740b8;--dc-l:#eef1fe;}
+    .hero-grid{background-image:linear-gradient(#eef1fe 1px,transparent 1px),linear-gradient(90deg,#eef1fe 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%)}
+    .in{width:100%;border-radius:.6rem;border:1px solid #cbd5e1;padding:.65rem .8rem;font-size:.95rem}
+    .in:focus{outline:none;border-color:var(--dc);box-shadow:0 0 0 3px rgba(54,81,231,.15)}
+    /* chat */
+    .chat-log{display:flex;flex-direction:column;gap:.7rem;overflow-y:auto}
+    .msg{max-width:86%;padding:.7rem .9rem;border-radius:1rem;font-size:.95rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+    .msg-a{align-self:flex-start;background:var(--dc-l);color:#0b1220;border-bottom-left-radius:.3rem}
+    .msg-u{align-self:flex-end;background:var(--dc);color:#fff;border-bottom-right-radius:.3rem}
+    .typing{align-self:flex-start;display:inline-flex;gap:.25rem;padding:.6rem .8rem}
+    .typing span{height:.4rem;width:.4rem;border-radius:9999px;background:#94a3b8;animation:adgb 1.2s infinite ease-in-out}
+    .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+    @keyframes adgb{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+    @media(prefers-reduced-motion:reduce){.typing span{animation:none;opacity:.6}}
+    .ai-dot{display:inline-block;height:.5rem;width:.5rem;border-radius:9999px;background:#22c55e;margin-right:.35rem;vertical-align:middle}
+  </style>
+</head>
+<body id="top" class="bg-slate-50 text-slate-700 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="/" class="flex items-center" aria-label="Asset Data Group — home">
+          <img src="assets/img/adg-logo.png?v=4" alt="Asset Data Group" class="h-9 w-auto sm:h-10" />
+        </a>
+        <nav class="hidden items-center gap-1 lg:flex">
+          <a href="/#how" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">How it works</a>
+          <a href="/sell-operational-data" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">Sell your data</a>
+          <a href="/data-handling" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">Your data</a>
+          <a href="/about" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">About</a>
+          <a href="/talk" class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-blue-50" style="color:var(--dc-d)">Talk to us</a>
+          <a href="mailto:contact@assetdatagrp.com" class="ml-2 inline-flex items-center rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-blue-50" style="border-color:var(--dc);color:var(--dc-d)">Contact</a>
+          <a href="/#assess" class="ml-1.5 rounded-md px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors" style="background:var(--dc)">Start my free assessment</a>
+        </nav>
+        <button id="mobile-btn" class="inline-flex items-center justify-center rounded-md p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+      <div class="space-y-1 px-4 py-3">
+        <a href="/#how" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">How it works</a>
+        <a href="/sell-operational-data" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Sell your data</a>
+        <a href="/data-handling" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Your data</a>
+        <a href="/about" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">About</a>
+        <a href="/talk" class="block rounded-md px-3 py-2 text-sm font-semibold" style="color:var(--dc-d)">Talk to us</a>
+        <a href="mailto:contact@assetdatagrp.com" class="mt-2 block rounded-md border px-3 py-2 text-center text-sm font-semibold" style="border-color:var(--dc);color:var(--dc-d)">Contact</a>
+        <a href="/#assess" class="mt-2 block rounded-md px-3 py-2 text-center text-sm font-semibold text-white" style="background:var(--dc)">Start my free assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="relative overflow-hidden bg-white">
+    <div class="hero-grid pointer-events-none absolute inset-0 opacity-70"></div>
+    <div class="relative mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 pt-12 pb-6 text-center sm:pt-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500"><span class="mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--dc)"></span>Asset Data Group · AI intake assistant</p>
+      <h1 class="font-serif-display mt-5 text-4xl leading-[1.05] tracking-tight text-brand-950 sm:text-5xl">Tell us about <span class="italic" style="color:var(--dc)">your data.</span></h1>
+      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-500">A few quick questions and a specialist will follow up. No upload, no upfront cost, and you keep ownership of your data.</p>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="bg-white pb-16">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3">
+          <p class="text-sm font-semibold text-brand-900"><span class="ai-dot"></span>Asset Data Group AI assistant</p>
+          <span class="text-xs font-medium text-slate-400">You are chatting with an AI</span>
+        </div>
+        <div id="chat-log" class="chat-log px-5 py-5" style="min-height:22rem;max-height:60vh" aria-live="polite" aria-label="Conversation with the AI intake assistant"></div>
+        <div id="done-note" class="hidden border-t border-slate-100 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">Thanks — a specialist will follow up by email. You can close this page.</div>
+        <form id="chat-form" class="flex items-end gap-2 border-t border-slate-100 px-4 py-3">
+          <label for="chat-input" class="sr-only">Your message</label>
+          <input id="chat-input" class="in flex-1" autocomplete="off" placeholder="Type your answer…" aria-label="Your message" />
+          <button id="chat-send" type="submit" class="whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-bold text-white" style="background:var(--dc)">Send</button>
+        </form>
+      </div>
+      <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">You are chatting with Asset Data Group's AI assistant, not a person. It collects a few details so a specialist can follow up by email. Please share only a description of your data — never passwords, account numbers, or an actual dataset. This is not legal, financial, or tax advice. Prefer email? Write to <a href="mailto:contact@assetdatagrp.com" class="font-semibold" style="color:var(--dc-d)">contact@assetdatagrp.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div class="inline-flex items-center rounded-lg bg-white px-3 py-2.5 shadow-sm">
+            <img src="assets/img/adg-logo.png?v=4" alt="Asset Data Group" class="h-7 w-auto" />
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400">A data asset commercialization firm. We help organizations evaluate, prepare, and commercialize operational data into a revenue-generating asset — with you in control of every transaction.</p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Explore</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/#how" class="text-slate-300 transition-colors hover:text-white">How it works</a></li>
+            <li><a href="/sell-operational-data" class="text-slate-300 transition-colors hover:text-white">Sell operational data</a></li>
+            <li><a href="/data-handling" class="text-slate-300 transition-colors hover:text-white">How we protect your data</a></li>
+            <li><a href="/about" class="text-slate-300 transition-colors hover:text-white">About us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Get started</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/talk" class="text-slate-300 transition-colors hover:text-white">Talk to our AI assistant</a></li>
+            <li><a href="/#assess" class="text-slate-300 transition-colors hover:text-white">Data owners — free assessment</a></li>
+            <li><a href="/#parties" class="text-slate-300 transition-colors hover:text-white">Buyers — register demand</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+            <li><a href="mailto:contact@assetdatagrp.com" class="break-all hover:text-white">contact@assetdatagrp.com</a></li>
+          </ul>
+          <a href="/#assess" class="mt-5 inline-block rounded-md px-4 py-2 text-sm font-semibold text-white" style="background:var(--dc)">Start my free assessment</a>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>&copy; 2026 Asset Data Group. All rights reserved. · <a href="/privacy.html" class="hover:text-slate-300">Privacy</a> · <a href="/terms.html" class="hover:text-slate-300">Terms</a></p>
+        <p class="max-w-xl text-center sm:text-right">A preliminary assessment and data asset commercialization service — not legal, financial, or tax advice, a quote, or a guarantee of a sale.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    "use strict";
+    var mb=document.getElementById("mobile-btn"), mm=document.getElementById("mobile-menu");
+    if(mb&&mm){ mb.addEventListener("click",function(){ mm.classList.toggle("hidden"); });
+      mm.addEventListener("click",function(e){ if(e.target.tagName==="A") mm.classList.add("hidden"); }); }
+  })();
+
+  // AI intake chat
+  (function(){
+    "use strict";
+    var GREETING = "Hi — I'm Asset Data Group's AI assistant. In a few quick questions I can tell you whether your operational data could become a licensed, revenue-generating asset, and set up a follow-up with a specialist. To start: what does your company do?";
+    var log = document.getElementById("chat-log");
+    var form = document.getElementById("chat-form");
+    var input = document.getElementById("chat-input");
+    var sendBtn = document.getElementById("chat-send");
+    var doneNote = document.getElementById("done-note");
+    var transcript = [];
+    var saved = false, complete = false, busy = false, typingEl = null;
+
+    function scrollDown(){ log.scrollTop = log.scrollHeight; }
+    function bubble(role, text){
+      var d = document.createElement("div");
+      d.className = "msg " + (role === "user" ? "msg-u" : "msg-a");
+      d.textContent = text;
+      log.appendChild(d); scrollDown();
+    }
+    function showTyping(){
+      typingEl = document.createElement("div");
+      typingEl.className = "msg msg-a typing";
+      typingEl.setAttribute("aria-label", "Assistant is typing");
+      typingEl.innerHTML = "<span></span><span></span><span></span>";
+      log.appendChild(typingEl); scrollDown();
+    }
+    function hideTyping(){ if(typingEl){ typingEl.remove(); typingEl = null; } }
+    function finish(){
+      complete = true;
+      input.disabled = true; sendBtn.disabled = true;
+      input.placeholder = "Conversation complete";
+      sendBtn.style.opacity = ".5";
+      doneNote.classList.remove("hidden");
+    }
+
+    // Seed greeting (no API call on load).
+    bubble("assistant", GREETING);
+    transcript.push({ role: "assistant", content: GREETING });
+
+    form.addEventListener("submit", async function(e){
+      e.preventDefault();
+      if(busy || complete) return;
+      var text = (input.value || "").trim();
+      if(!text) return;
+      input.value = "";
+      bubble("user", text);
+      transcript.push({ role: "user", content: text });
+      busy = true; sendBtn.disabled = true; showTyping();
+      try {
+        var res = await fetch("/.netlify/functions/intake-chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: transcript.slice(-24), saved: saved })
+        });
+        var data = {};
+        try { data = await res.json(); } catch(_e) {}
+        hideTyping();
+        if(!res.ok || !data || data.error || !data.reply){
+          var msg = (data && data.error) || "Sorry, something went wrong on our side. Please try again, or email contact@assetdatagrp.com and a specialist will help.";
+          bubble("assistant", msg);
+        } else {
+          bubble("assistant", data.reply);
+          transcript.push({ role: "assistant", content: data.reply });
+          if(data.saved) saved = true;
+          if(data.complete) finish();
+        }
+      } catch(err){
+        hideTyping();
+        bubble("assistant", "I couldn't reach the server just now. Please try again in a moment, or email contact@assetdatagrp.com.");
+      }
+      busy = false;
+      if(!complete){ sendBtn.disabled = false; input.focus(); }
+    });
+  })();
+  </script>
+</body>
+</html>
