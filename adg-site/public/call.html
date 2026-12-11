@@ -102,6 +102,19 @@
     .lob-join:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
     .lob-disc{margin-top:.95rem;font-size:.73rem;line-height:1.55;color:#64748b}
     .lob-err{margin-top:.7rem;font-size:.82rem;color:#e11d48;display:none}
+    /* ---- mic-first gate ---- */
+    .gate{max-width:30rem;margin:0 auto;text-align:center;background:radial-gradient(ellipse at 50% 18%,#1b2a4d 0%,#0b1220 76%);color:#e8eefc;border-radius:1.1rem;padding:2.4rem 1.6rem;box-shadow:0 18px 50px -24px rgba(27,42,77,.45)}
+    .gate-ava{height:4.2rem;width:4.2rem;border-radius:9999px;margin:0 auto;background:linear-gradient(140deg,#3651e7,#2740b8);display:grid;place-items:center;box-shadow:0 12px 30px rgba(39,64,184,.5)}
+    .gate-ava svg{height:2.2rem;width:2.2rem;color:#fff}
+    .gate h2{font-family:'Fraunces',Georgia,serif;color:#fff;font-size:1.55rem;line-height:1.12;margin-top:1.1rem}
+    .gate p{color:#9db2f0;font-size:.9rem;margin-top:.6rem;line-height:1.5}
+    .gate-allow{margin-top:1.4rem;display:inline-flex;align-items:center;gap:.55rem;border-radius:9999px;background:#2740b8;color:#fff;border:0;cursor:pointer;font-weight:600;font-size:.95rem;padding:.75rem 1.4rem;box-shadow:0 12px 28px -10px rgba(39,64,184,.8)}
+    .gate-allow:hover{background:#1f3399}
+    .gate-allow:disabled{opacity:.6;cursor:not-allowed}
+    .gate-allow svg{height:1.15rem;width:1.15rem}
+    .gate-err{margin-top:.9rem;font-size:.85rem;color:#fca5a5;display:none}
+    .gate-foot{margin-top:1.3rem;font-size:.75rem;color:#6f84b8;line-height:1.5}
+    .gate-foot a{color:#9db2f0;text-decoration:underline}
     /* transcript */
     .ztrans{margin-top:1rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#fff;max-height:16rem;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
     .vmsg{max-width:86%;padding:.55rem .85rem;border-radius:1rem;font-size:.92rem;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
@@ -159,8 +172,20 @@
   <section class="bg-white pb-16">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
+      <!-- GATE (microphone first) -->
+      <div id="stage-gate">
+        <div class="gate">
+          <span class="gate-ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>
+          <h2>Can Ada hear you?</h2>
+          <p>Allow your microphone to start the call. You'll add your details on the next step.</p>
+          <button id="gate-allow" class="gate-allow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg> Allow microphone</button>
+          <p id="gate-err" class="gate-err" role="alert"></p>
+          <p class="gate-foot">Ada is an AI assistant, not a person. The call is recorded and transcribed. Prefer to type? <a href="/talk">Chat with Ada instead &rarr;</a></p>
+        </div>
+      </div>
+
       <!-- LOBBY (green room) -->
-      <div id="stage-lobby">
+      <div id="stage-lobby" class="hidden">
         <div class="lob">
           <div class="lob-l">
             <p class="lob-eye">You're joining</p>
@@ -229,6 +254,7 @@
                 <label for="lob-comments">Comments <span style="color:#94a3b8;font-weight:400">(optional)</span></label>
                 <input id="lob-comments" class="lob-in" type="text" placeholder="Anything we should know?" />
               </div>
+              <div id="lob-turnstile" class="hidden" style="margin-top:.95rem"></div>
               <button id="lob-join" class="lob-join" type="submit">Join now <span aria-hidden="true">&#8599;</span></button>
               <p id="lob-err" class="lob-err" role="alert"></p>
               <p class="lob-disc">You'll be speaking with <b>Ada, an AI assistant</b> (not a person), and the call is <b>recorded and transcribed</b> so a specialist can follow up. Share only a description of your operational workflow &mdash; never passwords, account numbers, or an actual dataset. Not legal, financial, or tax advice.</p>
@@ -378,8 +404,19 @@
       }, required:["name","email"] }
     }];
 
+    // ---- Cloudflare Turnstile (bot check) ----
+    // Dormant until configured: paste your Turnstile SITE key below and set the
+    // TURNSTILE_SECRET env var in Netlify. Empty key = Turnstile is skipped and
+    // Join works normally.
+    var TURNSTILE_SITEKEY = "";
+    var turnstileToken = "", turnstileWidgetId = null;
+
     // ---- elements ----
+    var stageGate=document.getElementById("stage-gate");
+    var gateAllow=document.getElementById("gate-allow");
+    var gateErr=document.getElementById("gate-err");
     var stageLobby=document.getElementById("stage-lobby");
+    var lobTurnstile=document.getElementById("lob-turnstile");
     var callCard=document.getElementById("call-card");
     var stageLive=document.getElementById("stage-live");
     var stageEnded=document.getElementById("stage-ended");
@@ -419,8 +456,9 @@
     var lobAc=null, lobAn=null, lobBuf=null, lobRaf=0;
 
     function show(stage){
+      stageGate.classList.toggle("hidden", stage!=="gate");
       stageLobby.classList.toggle("hidden", stage!=="lobby");
-      callCard.classList.toggle("hidden", stage==="lobby");
+      callCard.classList.toggle("hidden", stage==="gate"||stage==="lobby");
       stageLive.classList.toggle("hidden", stage!=="live");
       stageEnded.classList.toggle("hidden", stage!=="ended");
     }
@@ -511,6 +549,7 @@
       if(name.length<2){ showErr("Please enter your name."); return; }
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showErr("Please enter a valid email address."); return; }
       if(ph.replace(/\D/g,"").length<6){ showErr("Please enter a valid phone number."); return; }
+      if(!turnstileReady()){ showErr("Please complete the “I'm human” check to continue."); return; }
       lobJoin.disabled=true; lobJoin.textContent="Connecting…";
       if(!micReady){
         try{ await acquireMic(); }
@@ -521,8 +560,9 @@
       stopLobMeter();
       try{
         await fetch("/.netlify/functions/realtime-finalize",{method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({ type:"prejoin", sessionId:sessionId, lead:lobbyLead })});
+          body:JSON.stringify({ type:"prejoin", sessionId:sessionId, lead:lobbyLead, turnstileToken:turnstileToken })});
       }catch(e){}
+      resetTurnstile();
       connect();
     });
     lobAllow.addEventListener("click", async function(){
@@ -533,6 +573,39 @@
     lobMic.addEventListener("change", async function(){
       try{ await acquireMic(lobMic.value); }catch(err){}
     });
+
+    // mic-first gate -> lobby
+    gateAllow.addEventListener("click", async function(){
+      gateErr.style.display="none";
+      gateAllow.disabled=true;
+      try{ await acquireMic(); show("lobby"); }
+      catch(err){ gateErr.textContent="We couldn't access your microphone. Please allow it in your browser, then try again — or use the text chat."; gateErr.style.display="block"; }
+      gateAllow.disabled=false;
+    });
+
+    // ---- Turnstile ----
+    function turnstileReady(){ return !TURNSTILE_SITEKEY || !!turnstileToken; }
+    function renderTurnstile(){
+      if(!TURNSTILE_SITEKEY || !window.turnstile || turnstileWidgetId!==null) return;
+      try{
+        lobTurnstile.classList.remove("hidden");
+        turnstileWidgetId=window.turnstile.render(lobTurnstile,{
+          sitekey:TURNSTILE_SITEKEY,
+          callback:function(t){ turnstileToken=t; },
+          "expired-callback":function(){ turnstileToken=""; },
+          "error-callback":function(){ turnstileToken=""; }
+        });
+      }catch(e){}
+    }
+    function resetTurnstile(){ turnstileToken=""; try{ if(TURNSTILE_SITEKEY && window.turnstile && turnstileWidgetId!==null) window.turnstile.reset(turnstileWidgetId); }catch(e){} }
+    function initTurnstile(){
+      if(!TURNSTILE_SITEKEY) return;
+      window.__adgTsOnload=renderTurnstile;
+      var s=document.createElement("script");
+      s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__adgTsOnload&render=explicit";
+      s.async=true; s.defer=true;
+      document.head.appendChild(s);
+    }
 
     async function connect(){
       transcript=[]; chunks=[]; leadSaved=false; ended=false; userItems={}; muted=false;
@@ -699,8 +772,8 @@
     btnAgain.addEventListener("click", function(){
       lobbyLead=null; micReady=false;
       lobAllow.classList.remove("hidden"); lobDevwrap.classList.add("hidden");
-      lobErr.style.display="none"; resetJoinBtn();
-      show("lobby");
+      lobErr.style.display="none"; gateErr.style.display="none"; resetJoinBtn(); resetTurnstile();
+      show("gate");
     });
     btnMute.addEventListener("click", function(){
       if(!micStream) return;
@@ -725,12 +798,13 @@
     });
 
     if(!navigator.mediaDevices || !window.RTCPeerConnection){
-      lobJoin.disabled=true; lobAllow.disabled=true;
-      lobErr.textContent="This browser does not support in-page voice calls. Please use the text chat instead.";
-      lobErr.style.display="block";
+      lobJoin.disabled=true; lobAllow.disabled=true; gateAllow.disabled=true;
+      gateErr.textContent="This browser does not support in-page voice calls. Please use the text chat instead.";
+      gateErr.style.display="block";
     }
 
-    show("lobby");
+    initTurnstile();
+    show("gate");
   })();
   </script>
 </body>

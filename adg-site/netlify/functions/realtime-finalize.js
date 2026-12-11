@@ -32,6 +32,22 @@ function store() {
 }
 async function readLead(sid) { try { return await store().get(`${sid}/lead.json`, { type: "json" }); } catch (e) { return null; } }
 async function writeLead(sid, rec) { try { await store().setJSON(`${sid}/lead.json`, rec); } catch (e) { console.error("lead store:", e.message); } }
+
+/* Cloudflare Turnstile bot check. Dormant (returns true) until TURNSTILE_SECRET is set. */
+async function verifyTurnstile(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET;
+  if (!secret) return true;
+  if (!token) return false;
+  try {
+    const form = new URLSearchParams();
+    form.append("secret", secret);
+    form.append("response", String(token).slice(0, 4096));
+    if (ip) form.append("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const d = await r.json();
+    return !!(d && d.success);
+  } catch (e) { console.error("turnstile verify:", e.message); return false; }
+}
 function slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48); }
 function clip(s, n) { return String(s == null ? "" : s).trim().slice(0, n || 2000); }
 
@@ -69,6 +85,10 @@ exports.handler = async (event) => {
       const phone = clip(lead.phone, 60);
       if (!name || !EMAIL_RE.test(email) || !phone) {
         return { statusCode: 400, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ error: "A name, valid email, and phone number are required." }) };
+      }
+      const ip = String((event.headers && (event.headers["x-nf-client-connection-ip"] || event.headers["client-ip"])) || "").split(",")[0].trim();
+      if (!(await verifyTurnstile(body.turnstileToken, ip))) {
+        return { statusCode: 403, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ error: "Bot check failed. Please complete the verification and try again." }) };
       }
       await writeLead(sessionId, {
         sessionId, name, email, phone,
