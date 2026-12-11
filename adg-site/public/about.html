@@ -33,15 +33,19 @@
     .mono{display:grid;place-items:center;height:3.5rem;width:3.5rem;flex:none;border-radius:9999px;background:var(--dc);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
     .loc{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:600;color:var(--dc-d);background:var(--dc-l);border-radius:999px;padding:.12rem .55rem}
     /* value carousel */
-    .adgc{position:relative;max-width:48rem;margin:0 auto;padding:0 3rem}
+    .adgc{position:relative;max-width:60rem;margin:0 auto;padding:0 3rem}
     .adgc-vp{overflow:hidden;border-radius:1rem}
     .adgc-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
     .adgc-slide{flex:0 0 100%;min-width:0}
-    .adgc-card{border:1px solid #e2e8f0;background:#fff;border-radius:1rem;padding:2.25rem 1.75rem;box-shadow:0 1px 2px rgba(15,23,42,.05);min-height:16rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-    .adgc-ico{display:grid;place-items:center;height:3rem;width:3rem;flex:none;border-radius:9999px;background:var(--dc-l);color:var(--dc-d);margin-bottom:1rem}
-    .adgc-ico svg{height:1.5rem;width:1.5rem}
-    .adgc-t{font-family:Montserrat,Inter,sans-serif;font-weight:700;font-size:1.2rem;color:#0b1220}
+    .adgc-card{border:1px solid #e2e8f0;background:#fff;border-radius:1rem;padding:1.5rem;box-shadow:0 12px 34px -14px rgba(27,42,77,.18);min-height:16rem;display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;text-align:center}
+    .adgc-art{position:relative;border-radius:.85rem;overflow:hidden;background:linear-gradient(135deg,#eef1fe 0%,#dbe2fb 100%);aspect-ratio:16/10}
+    .adgc-art svg{display:block;width:100%;height:100%}
+    .adgc-copy{display:flex;flex-direction:column;align-items:center}
+    .adgc-ico{display:grid;place-items:center;height:2.5rem;width:2.5rem;flex:none;border-radius:9999px;background:var(--dc-l);color:var(--dc-d);margin-bottom:.75rem}
+    .adgc-ico svg{height:1.3rem;width:1.3rem}
+    .adgc-t{font-family:Montserrat,Inter,sans-serif;font-weight:700;font-size:1.2rem;color:#0b1220;line-height:1.25}
     .adgc-b{margin-top:.6rem;max-width:34rem;color:#475569;line-height:1.65;font-size:1rem}
+    @media(min-width:720px){.adgc-card{grid-template-columns:0.95fr 1.05fr;text-align:left;padding:1.75rem;gap:1.75rem}.adgc-copy{align-items:flex-start}}
     .adgc-ctrl{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;height:2.5rem;width:2.5rem;border-radius:9999px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.08);color:var(--dc-d);cursor:pointer;z-index:2}
     .adgc-ctrl:hover{background:var(--dc-l)}
     .adgc-ctrl:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
@@ -203,37 +207,91 @@
           <div class="adgc-track">
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
               <div class="adgc-card">
-                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <p class="adgc-t">You stay in control</p>
-                <p class="adgc-b">You keep ownership and approve every deal. We license a de-identified copy of your data, and nothing moves forward without your approval.</p>
+                <div class="adgc-art">
+                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="24" y="24" width="20" height="20" rx="5" fill="#fff" opacity=".45"/><rect x="278" y="138" width="26" height="26" rx="6" fill="#fff" opacity=".4"/><circle cx="288" cy="40" r="6" fill="#2740b8" opacity=".3"/><circle cx="40" cy="166" r="8" fill="#2740b8" opacity=".18"/>
+                    <rect x="104" y="44" width="112" height="112" rx="26" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
+                    <g transform="translate(160,98) scale(3.5) translate(-12,-12)" stroke="#2740b8" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></g>
+                    <g><rect x="70" y="170" width="180" height="22" rx="11" fill="#2740b8"/><text x="160" y="185" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">YOUR APPROVAL REQUIRED</text></g>
+                  </svg>
+                </div>
+                <div class="adgc-copy">
+                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                  <p class="adgc-t">You stay in control</p>
+                  <p class="adgc-b">You keep ownership and approve every deal. We prepare a de-identified copy of your operational workflow, and nothing moves forward without your written approval.</p>
+                </div>
               </div>
             </div>
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
               <div class="adgc-card">
-                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
-                <p class="adgc-t">De-identified where your data lives</p>
-                <p class="adgc-b">Our de-identification runs where your data lives, so only de-identified data leaves your environment.</p>
+                <div class="adgc-art">
+                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="26" y="30" width="22" height="22" rx="5" fill="#fff" opacity=".4"/><circle cx="286" cy="48" r="7" fill="#2740b8" opacity=".25"/><rect x="272" y="140" width="24" height="24" rx="6" fill="#fff" opacity=".4"/>
+                    <rect x="40" y="52" width="150" height="96" rx="14" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
+                    <g transform="translate(96,100) scale(2.6) translate(-12,-12)" stroke="#2740b8" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></g>
+                    <path d="M190 100 H246" stroke="#2740b8" stroke-width="2.4" stroke-dasharray="4 5" marker-end="url(#adgArrA)"/>
+                    <defs><marker id="adgArrA" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2740b8"/></marker></defs>
+                    <g transform="translate(248,86)"><rect x="0" y="0" width="56" height="28" rx="8" fill="#2740b8"/><path d="M28 6 l8 3 v5c0 5-4 8-8 9 -4-1-8-4-8-9 V9z" fill="#fff"/></g>
+                    <rect x="54" y="168" width="212" height="22" rx="11" fill="#2740b8"/><text x="160" y="183" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">STAYS IN YOUR ENVIRONMENT</text>
+                  </svg>
+                </div>
+                <div class="adgc-copy">
+                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
+                  <p class="adgc-t">Prepared inside your environment</p>
+                  <p class="adgc-b">De-identification runs where your systems live, so only de-identified information ever leaves your environment — your underlying records stay with you.</p>
+                </div>
               </div>
             </div>
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
               <div class="adgc-card">
-                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-                <p class="adgc-t">No upfront cost</p>
-                <p class="adgc-b">We are paid only when a licensing transaction closes, so our compensation is tied directly to your outcome.</p>
+                <div class="adgc-art">
+                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="26" y="28" width="20" height="20" rx="5" fill="#fff" opacity=".45"/><circle cx="40" cy="160" r="8" fill="#2740b8" opacity=".18"/><rect x="276" y="30" width="24" height="24" rx="6" fill="#fff" opacity=".4"/>
+                    <rect x="104" y="44" width="112" height="112" rx="26" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
+                    <g transform="translate(160,98) scale(3.5) translate(-12,-12)" stroke="#2740b8" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></g>
+                    <rect x="90" y="170" width="140" height="22" rx="11" fill="#2740b8"/><text x="160" y="185" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">PAID ONLY ON CLOSE</text>
+                  </svg>
+                </div>
+                <div class="adgc-copy">
+                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                  <p class="adgc-t">No upfront cost</p>
+                  <p class="adgc-b">We are paid only when a licensing transaction closes and you are paid, so our compensation is tied directly to your outcome.</p>
+                </div>
               </div>
             </div>
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
               <div class="adgc-card">
-                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></svg></span>
-                <p class="adgc-t">Ready to use, not raw</p>
-                <p class="adgc-b">We turn your records into documented, privacy-reviewed data products: a library, not a truckload of boxes. Ready-to-use data is worth more than raw.</p>
+                <div class="adgc-art">
+                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="24" y="26" width="20" height="20" rx="5" fill="#fff" opacity=".45"/><circle cx="288" cy="44" r="6" fill="#2740b8" opacity=".28"/><rect x="276" y="140" width="24" height="24" rx="6" fill="#fff" opacity=".4"/>
+                    <rect x="104" y="44" width="112" height="112" rx="26" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
+                    <g transform="translate(160,98) scale(3.5) translate(-12,-12)" stroke="#2740b8" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></g>
+                    <rect x="84" y="170" width="152" height="22" rx="11" fill="#2740b8"/><text x="160" y="185" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">CATALOGUED &amp; READY</text>
+                  </svg>
+                </div>
+                <div class="adgc-copy">
+                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></svg></span>
+                  <p class="adgc-t">Ready to use, not raw</p>
+                  <p class="adgc-b">We turn your records into documented, privacy-reviewed products: a library, not a truckload of boxes. Ready-to-use is worth more than raw.</p>
+                </div>
               </div>
             </div>
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
               <div class="adgc-card">
-                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/></svg></span>
-                <p class="adgc-t">Led by a leading security and AI researcher</p>
-                <p class="adgc-b">Our AI and de-identification work is led by Dr. Sachin Shetty, a cybersecurity and AI researcher.</p>
+                <div class="adgc-art">
+                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="26" y="28" width="20" height="20" rx="5" fill="#fff" opacity=".45"/><circle cx="40" cy="162" r="8" fill="#2740b8" opacity=".18"/><rect x="278" y="34" width="22" height="22" rx="6" fill="#fff" opacity=".4"/>
+                    <rect x="104" y="42" width="112" height="112" rx="26" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
+                    <circle cx="283" cy="150" r="4" fill="#2740b8" opacity=".45"/><circle cx="300" cy="128" r="3" fill="#2740b8" opacity=".35"/><path d="M283 150 L300 128" stroke="#2740b8" stroke-width="1.4" opacity=".35"/>
+                    <g transform="translate(160,96) scale(3.5) translate(-12,-12)" stroke="#2740b8" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/></g>
+                    <rect x="70" y="170" width="180" height="22" rx="11" fill="#2740b8"/><text x="160" y="185" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">SECURITY &amp; AI RESEARCH</text>
+                  </svg>
+                </div>
+                <div class="adgc-copy">
+                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/></svg></span>
+                  <p class="adgc-t">Led by a leading security and AI researcher</p>
+                  <p class="adgc-b">Our AI and de-identification work is led by Dr. Sachin Shetty, a cybersecurity and AI researcher.</p>
+                </div>
               </div>
             </div>
           </div>
