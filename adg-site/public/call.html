@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice call — Asset Data Group</title>
+  <meta name="description" content="Speak with Asset Data Group's AI voice assistant about commercializing your operational data. A specialist follows up. The call is recorded and transcribed." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://assetdatagrp.com/call" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261109" />
+  <style>
+    body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:Montserrat,Inter,sans-serif}
+    .font-serif-display{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+    :root{--dc:#3651e7;--dc-d:#2740b8;--dc-l:#eef1fe;}
+    .hero-grid{background-image:linear-gradient(#eef1fe 1px,transparent 1px),linear-gradient(90deg,#eef1fe 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 55%,transparent 100%)}
+    .vlog{display:flex;flex-direction:column;gap:.7rem;overflow-y:auto}
+    .vmsg{max-width:86%;padding:.65rem .9rem;border-radius:1rem;font-size:.95rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+    .vmsg-a{align-self:flex-start;background:var(--dc-l);color:#0b1220;border-bottom-left-radius:.3rem}
+    .vmsg-u{align-self:flex-end;background:var(--dc);color:#fff;border-bottom-right-radius:.3rem}
+    .orb{position:relative;height:7rem;width:7rem;border-radius:9999px;display:grid;place-items:center;background:var(--dc-l);color:var(--dc-d)}
+    .orb svg{height:2.4rem;width:2.4rem}
+    .orb.live::before{content:"";position:absolute;inset:0;border-radius:9999px;box-shadow:0 0 0 0 rgba(54,81,231,.45);animation:orbp 1.8s infinite}
+    @keyframes orbp{0%{box-shadow:0 0 0 0 rgba(54,81,231,.4)}70%{box-shadow:0 0 0 18px rgba(54,81,231,0)}100%{box-shadow:0 0 0 0 rgba(54,81,231,0)}}
+    @media(prefers-reduced-motion:reduce){.orb.live::before{animation:none}}
+    .rec-dot{display:inline-block;height:.55rem;width:.55rem;border-radius:9999px;background:#ef4444;margin-right:.4rem;vertical-align:middle;animation:recp 1.4s infinite}
+    @keyframes recp{0%,100%{opacity:1}50%{opacity:.35}}
+    @media(prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+  </style>
+</head>
+<body id="top" class="bg-slate-50 text-slate-700 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="/" class="flex items-center" aria-label="Asset Data Group — home">
+          <img src="assets/img/adg-logo.png?v=4" alt="Asset Data Group" class="h-9 w-auto sm:h-10" />
+        </a>
+        <nav class="hidden items-center gap-1 lg:flex">
+          <a href="/#how" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">How it works</a>
+          <a href="/sell-operational-data" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">Sell your data</a>
+          <a href="/data-handling" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">Your data</a>
+          <a href="/about" class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-800">About</a>
+          <a href="/talk" class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-blue-50" style="color:var(--dc-d)">Talk to us</a>
+          <a href="mailto:contact@assetdatagrp.com" class="ml-2 inline-flex items-center rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-blue-50" style="border-color:var(--dc);color:var(--dc-d)">Contact</a>
+          <a href="/#assess" class="ml-1.5 rounded-md px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors" style="background:var(--dc)">Start my free assessment</a>
+        </nav>
+        <button id="mobile-btn" class="inline-flex items-center justify-center rounded-md p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+      <div class="space-y-1 px-4 py-3">
+        <a href="/#how" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">How it works</a>
+        <a href="/sell-operational-data" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Sell your data</a>
+        <a href="/data-handling" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Your data</a>
+        <a href="/about" class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">About</a>
+        <a href="/talk" class="block rounded-md px-3 py-2 text-sm font-semibold" style="color:var(--dc-d)">Talk to us</a>
+        <a href="mailto:contact@assetdatagrp.com" class="mt-2 block rounded-md border px-3 py-2 text-center text-sm font-semibold" style="border-color:var(--dc);color:var(--dc-d)">Contact</a>
+        <a href="/#assess" class="mt-2 block rounded-md px-3 py-2 text-center text-sm font-semibold text-white" style="background:var(--dc)">Start my free assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="relative overflow-hidden bg-white">
+    <div class="hero-grid pointer-events-none absolute inset-0 opacity-70"></div>
+    <div class="relative mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 pt-12 pb-6 text-center sm:pt-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500"><span class="mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle" style="background:var(--dc)"></span>Asset Data Group · AI voice assistant</p>
+      <h1 class="font-serif-display mt-5 text-4xl leading-[1.05] tracking-tight text-brand-950 sm:text-5xl">Talk it through, <span class="italic" style="color:var(--dc)">out loud.</span></h1>
+      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-500">Have a short spoken conversation with our AI assistant about your operational data. A specialist follows up. No upload, no upfront cost, you keep ownership.</p>
+    </div>
+  </section>
+
+  <!-- CALL -->
+  <section class="bg-white pb-16">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- IDLE / CONSENT -->
+        <div id="stage-idle" class="px-6 py-10 text-center">
+          <div class="mx-auto orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+          <h2 class="font-display mt-5 text-xl font-bold text-brand-900">Start a voice call</h2>
+          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">You will speak with Asset Data Group's AI assistant — not a person. The call is <b>recorded and transcribed</b> so a specialist can follow up by email. You can end it any time.</p>
+          <button id="btn-start" class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg" style="background:var(--dc)">Allow microphone &amp; start <span aria-hidden="true">↗</span></button>
+          <p id="idle-note" class="mt-4 hidden text-sm text-rose-600"></p>
+          <p class="mx-auto mt-5 max-w-md text-xs text-slate-400">Prefer to type? <a href="/talk" class="font-semibold" style="color:var(--dc-d)">Chat with the assistant instead →</a></p>
+        </div>
+
+        <!-- LIVE -->
+        <div id="stage-live" class="hidden">
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3">
+            <p class="text-sm font-semibold text-brand-900"><span class="rec-dot"></span><span id="live-status">Connecting…</span></p>
+            <span class="text-xs font-medium text-slate-400">Recorded · AI assistant</span>
+          </div>
+          <div id="vlog" class="vlog px-5 py-5" style="min-height:20rem;max-height:52vh" aria-live="polite" aria-label="Live call transcript"></div>
+          <div class="flex items-center justify-center gap-3 border-t border-slate-100 px-5 py-4">
+            <button id="btn-mute" class="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">Mute</button>
+            <button id="btn-end" class="rounded-full px-6 py-2.5 text-sm font-semibold text-white" style="background:#e11d48">End call</button>
+          </div>
+        </div>
+
+        <!-- ENDED -->
+        <div id="stage-ended" class="hidden px-6 py-10 text-center">
+          <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h2 class="font-display mt-5 text-xl font-bold text-brand-900">Thanks for calling</h2>
+          <p id="ended-note" class="mx-auto mt-2 max-w-md text-sm text-slate-500">A specialist will follow up by email.</p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a href="/" class="rounded-full px-6 py-3 text-sm font-semibold text-white shadow" style="background:var(--dc)">Back to home</a>
+            <button id="btn-again" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Start another call</button>
+          </div>
+        </div>
+
+      </div>
+      <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">You are speaking with Asset Data Group's AI assistant, not a person. The call is recorded and transcribed so a specialist can follow up. Please share only a description of your data — never passwords, account numbers, or an actual dataset. This is not legal, financial, or tax advice. Prefer email? Write to <a href="mailto:contact@assetdatagrp.com" class="font-semibold" style="color:var(--dc-d)">contact@assetdatagrp.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div class="inline-flex items-center rounded-lg bg-white px-3 py-2.5 shadow-sm">
+            <img src="assets/img/adg-logo.png?v=4" alt="Asset Data Group" class="h-7 w-auto" />
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400">A data asset commercialization firm. We help organizations evaluate, prepare, and commercialize operational data into a revenue-generating asset — with you in control of every transaction.</p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Explore</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/#how" class="text-slate-300 transition-colors hover:text-white">How it works</a></li>
+            <li><a href="/sell-operational-data" class="text-slate-300 transition-colors hover:text-white">Sell operational data</a></li>
+            <li><a href="/data-handling" class="text-slate-300 transition-colors hover:text-white">How we protect your data</a></li>
+            <li><a href="/about" class="text-slate-300 transition-colors hover:text-white">About us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Get started</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/talk" class="text-slate-300 transition-colors hover:text-white">Talk to our AI assistant</a></li>
+            <li><a href="/#assess" class="text-slate-300 transition-colors hover:text-white">Data owners — free assessment</a></li>
+            <li><a href="/#parties" class="text-slate-300 transition-colors hover:text-white">Buyers — register demand</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+            <li><a href="mailto:contact@assetdatagrp.com" class="break-all hover:text-white">contact@assetdatagrp.com</a></li>
+          </ul>
+          <a href="/#assess" class="mt-5 inline-block rounded-md px-4 py-2 text-sm font-semibold text-white" style="background:var(--dc)">Start my free assessment</a>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>&copy; 2026 Asset Data Group. All rights reserved. · <a href="/privacy.html" class="hover:text-slate-300">Privacy</a> · <a href="/terms.html" class="hover:text-slate-300">Terms</a></p>
+        <p class="max-w-xl text-center sm:text-right">A preliminary assessment and data asset commercialization service — not legal, financial, or tax advice, a quote, or a guarantee of a sale.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    "use strict";
+    var mb=document.getElementById("mobile-btn"), mm=document.getElementById("mobile-menu");
+    if(mb&&mm){ mb.addEventListener("click",function(){ mm.classList.toggle("hidden"); });
+      mm.addEventListener("click",function(e){ if(e.target.tagName==="A") mm.classList.add("hidden"); }); }
+  })();
+
+  // ---- Voice assistant (OpenAI Realtime over WebRTC) ----
+  (function(){
+    "use strict";
+    var MAX_CALL_MS = 10*60*1000;         // hard cap on call length
+    var MAX_AUDIO_B64 = 4600000;          // skip upload above ~3.4MB binary
+
+    var INSTRUCTIONS =
+      "You are Asset Data Group's AI voice assistant. Asset Data Group helps organizations license a prepared, de-identified copy of their operational data to buyers, with no upfront cost, and the owner approves every transaction. " +
+      "Speak naturally, warmly, and briefly — one short question at a time, usually one or two sentences. You are an AI, not a person; if asked, say so plainly. " +
+      "Goal: quickly understand (1) what the caller's company does, (2) what operational data they have and roughly how much/how many years, (3) whether they own the rights to license it, (4) whether it includes personal, health, or regulated data, and (5) their timeline. Then get their name and a valid work email (phone optional) and confirm a specialist may follow up. " +
+      "Honesty rules: never guarantee a sale, price, or buyer; if asked about value, say the market for licensing operational data typically runs in the low-to-mid six figures but it is only an estimate that depends on volume, uniqueness, quality, and rights. Never name specific buyers or AI labs. If personal, health (PHI), or controlled (CUI) data is involved, say it can often still work but needs de-identification and legal review first, and some heavily regulated data may not be a fit. You are not a lawyer and give no legal, financial, or tax advice. Only ever take a description — never passwords, account numbers, or an actual dataset. " +
+      "When you have the caller's name, a valid email, and a basic sense of their data, call the capture_lead function exactly once with what you learned. After it succeeds, briefly thank them, say a specialist will follow up by email, and invite them to end the call. Keep the whole call under about five minutes.";
+
+    var TOOLS = [{
+      type: "function",
+      name: "capture_lead",
+      description: "Record the caller's details. Call once when you have their name, a valid email, and a basic understanding of their data.",
+      parameters: { type: "object", properties: {
+        name:{type:"string"}, email:{type:"string"}, phone:{type:"string"}, company:{type:"string"},
+        industry:{type:"string"}, dataTypes:{type:"string"}, volume:{type:"string"}, ownsRights:{type:"string"},
+        regulated:{type:"string"}, sector:{type:"string"}, timeline:{type:"string"}, notes:{type:"string"}
+      }, required:["name","email"] }
+    }];
+
+    var stageIdle=document.getElementById("stage-idle");
+    var stageLive=document.getElementById("stage-live");
+    var stageEnded=document.getElementById("stage-ended");
+    var btnStart=document.getElementById("btn-start");
+    var btnEnd=document.getElementById("btn-end");
+    var btnMute=document.getElementById("btn-mute");
+    var btnAgain=document.getElementById("btn-again");
+    var idleNote=document.getElementById("idle-note");
+    var endedNote=document.getElementById("ended-note");
+    var statusEl=document.getElementById("live-status");
+    var vlog=document.getElementById("vlog");
+
+    var pc=null, dc=null, micStream=null, remoteAudio=null, ac=null, recorder=null;
+    var chunks=[], transcript=[], sessionId="", leadSaved=false, startedAt=0, callTimer=null, muted=false, ended=false;
+    var userItems={};
+
+    function show(stage){ stageIdle.classList.toggle("hidden",stage!=="idle"); stageLive.classList.toggle("hidden",stage!=="live"); stageEnded.classList.toggle("hidden",stage!=="ended"); }
+    function setStatus(t){ if(statusEl) statusEl.textContent=t; }
+    function line(role,text){
+      var d=document.createElement("div"); d.className="vmsg "+(role==="user"?"vmsg-u":"vmsg-a"); d.textContent=text;
+      vlog.appendChild(d); vlog.scrollTop=vlog.scrollHeight;
+    }
+    function addTurn(role,text){ if(!text) return; transcript.push({role:role,text:text}); line(role,text); }
+
+    function newSessionId(){
+      try { return "voice-"+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)); }
+      catch(e){ return "voice-"+Date.now().toString(36); }
+    }
+    function pickMime(){
+      var c=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"];
+      for(var i=0;i<c.length;i++){ try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(c[i])) return c[i]; }catch(e){} }
+      return "";
+    }
+
+    async function start(){
+      idleNote.classList.add("hidden");
+      btnStart.disabled=true; btnStart.style.opacity=".6";
+      sessionId=newSessionId(); transcript=[]; chunks=[]; leadSaved=false; ended=false; userItems={};
+      // 1) mic
+      try { micStream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+      catch(e){ idleNote.textContent="We need microphone access to start a voice call. Please allow it and try again — or use the text chat."; idleNote.classList.remove("hidden"); btnStart.disabled=false; btnStart.style.opacity="1"; return; }
+      show("live"); setStatus("Connecting…");
+      // 2) ephemeral token
+      var key;
+      try {
+        var tr=await fetch("/.netlify/functions/realtime-session",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+        var td=await tr.json();
+        if(!tr.ok || !td.value) throw new Error(td && td.error || "no token");
+        key=td.value;
+      } catch(e){ fail("We couldn't start the voice service just now. Please try again, or use the text chat."); return; }
+      // 3) peer connection
+      try {
+        pc=new RTCPeerConnection();
+        remoteAudio=document.createElement("audio"); remoteAudio.autoplay=true;
+        ac=new (window.AudioContext||window.webkitAudioContext)();
+        var dest=ac.createMediaStreamDestination();
+        try{ ac.createMediaStreamSource(micStream).connect(dest); }catch(e){}
+        pc.ontrack=function(e){
+          remoteAudio.srcObject=e.streams[0];
+          try{ ac.createMediaStreamSource(e.streams[0]).connect(dest); }catch(err){}
+        };
+        micStream.getTracks().forEach(function(t){ pc.addTrack(t, micStream); });
+        // recorder (best-effort)
+        try {
+          var mime=pickMime();
+          recorder = mime ? new MediaRecorder(dest.stream,{mimeType:mime}) : new MediaRecorder(dest.stream);
+          recorder.ondataavailable=function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+          recorder.start(1000);
+        } catch(e){ recorder=null; }
+
+        dc=pc.createDataChannel("oai-events");
+        dc.onopen=configureSession;
+        dc.onmessage=onEvent;
+
+        var offer=await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        var sdpRes=await fetch("https://api.openai.com/v1/realtime/calls",{
+          method:"POST", body:offer.sdp,
+          headers:{ Authorization:"Bearer "+key, "Content-Type":"application/sdp" }
+        });
+        if(!sdpRes.ok) throw new Error("sdp "+sdpRes.status);
+        var answer={ type:"answer", sdp: await sdpRes.text() };
+        await pc.setRemoteDescription(answer);
+      } catch(e){ fail("We couldn't connect the call. Please try again, or use the text chat."); return; }
+
+      startedAt=Date.now();
+      callTimer=setTimeout(function(){ endCall("time"); }, MAX_CALL_MS);
+    }
+
+    function configureSession(){
+      setStatus("Listening — go ahead");
+      try {
+        dc.send(JSON.stringify({ type:"session.update", session:{
+          type:"realtime",
+          instructions: INSTRUCTIONS,
+          audio:{ input:{ transcription:{ model:"gpt-4o-transcribe" }, turn_detection:{ type:"server_vad" } }, output:{ voice:"marin" } },
+          tools: TOOLS,
+          tool_choice:"auto"
+        }}));
+        // Nudge the assistant to greet first.
+        dc.send(JSON.stringify({ type:"response.create" }));
+      } catch(e){}
+    }
+
+    function onEvent(ev){
+      var m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+      switch(m.type){
+        case "input_audio_buffer.speech_started": setStatus("Listening…"); break;
+        case "response.created": setStatus("Assistant speaking…"); break;
+        case "conversation.item.input_audio_transcription.completed":
+          if(m.transcript && m.item_id && !userItems[m.item_id]){ userItems[m.item_id]=true; addTurn("user", m.transcript.trim()); }
+          break;
+        case "response.output_audio_transcript.done":
+          if(m.transcript) addTurn("assistant", m.transcript.trim());
+          setStatus("Listening — go ahead");
+          break;
+        case "response.function_call_arguments.done":
+          handleTool(m); break;
+      }
+    }
+
+    async function handleTool(m){
+      if(m.name!=="capture_lead") return;
+      var args={}; try{ args=JSON.parse(m.arguments||"{}"); }catch(e){}
+      var ok=false;
+      try {
+        var r=await fetch("/.netlify/functions/realtime-finalize",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ type:"lead", sessionId:sessionId, lead:args, transcript:transcript, durationSec:Math.round((Date.now()-startedAt)/1000) })});
+        var d=await r.json(); ok=!!(d && d.ok);
+      } catch(e){}
+      if(ok) leadSaved=true;
+      // Return the tool result so the model can give its closing line.
+      try {
+        dc.send(JSON.stringify({ type:"conversation.item.create", item:{ type:"function_call_output", call_id:m.call_id, output:JSON.stringify({ saved:ok }) }}));
+        dc.send(JSON.stringify({ type:"response.create" }));
+      } catch(e){}
+    }
+
+    function fail(msg){
+      cleanup();
+      show("idle"); btnStart.disabled=false; btnStart.style.opacity="1";
+      idleNote.textContent=msg; idleNote.classList.remove("hidden");
+    }
+
+    function cleanup(){
+      if(callTimer){ clearTimeout(callTimer); callTimer=null; }
+      try{ if(dc) dc.close(); }catch(e){}
+      try{ if(pc) pc.close(); }catch(e){}
+      try{ if(micStream) micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      try{ if(ac && ac.state!=="closed") ac.close(); }catch(e){}
+      dc=null; pc=null; micStream=null;
+    }
+
+    function blobToBase64(blob){
+      return new Promise(function(resolve){
+        var r=new FileReader();
+        r.onloadend=function(){ var s=String(r.result||""); var i=s.indexOf(","); resolve(i>=0?s.slice(i+1):""); };
+        r.onerror=function(){ resolve(""); };
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function finalizeRecording(){
+      var dur=Math.round((Date.now()-startedAt)/1000);
+      var audioB64="";
+      try {
+        if(recorder && recorder.state!=="inactive"){
+          await new Promise(function(res){ recorder.onstop=res; recorder.stop(); });
+        }
+        if(chunks.length){
+          var blob=new Blob(chunks,{ type:(recorder&&recorder.mimeType)||"audio/webm" });
+          var b64=await blobToBase64(blob);
+          if(b64 && b64.length<=MAX_AUDIO_B64) audioB64=b64;
+        }
+      } catch(e){}
+      try {
+        await fetch("/.netlify/functions/realtime-finalize",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ type:"recording", sessionId:sessionId, transcript:transcript, durationSec:dur,
+            audioBase64:audioB64, mime:(recorder&&recorder.mimeType)||"audio/webm" })});
+      } catch(e){}
+    }
+
+    async function endCall(reason){
+      if(ended) return; ended=true;
+      setStatus("Ending…");
+      await finalizeRecording();
+      cleanup();
+      endedNote.textContent = leadSaved
+        ? "Your details were captured — a specialist will follow up by email."
+        : (reason==="time"
+            ? "We reached the time limit for this call. If you did not leave your details, please use the text chat or email us."
+            : "Thanks for calling. If you did not leave your details, you can use the text chat or email contact@assetdatagrp.com.");
+      show("ended");
+    }
+
+    btnStart.addEventListener("click", start);
+    btnEnd.addEventListener("click", function(){ endCall("user"); });
+    btnAgain.addEventListener("click", function(){ show("idle"); btnStart.disabled=false; btnStart.style.opacity="1"; idleNote.classList.add("hidden"); });
+    btnMute.addEventListener("click", function(){
+      if(!micStream) return;
+      muted=!muted;
+      micStream.getAudioTracks().forEach(function(t){ t.enabled=!muted; });
+      btnMute.textContent=muted?"Unmute":"Mute";
+    });
+    window.addEventListener("beforeunload", function(){ try{ if(!ended){ cleanup(); } }catch(e){} });
+
+    if(!navigator.mediaDevices || !window.RTCPeerConnection){
+      btnStart.disabled=true; btnStart.style.opacity=".6";
+      idleNote.textContent="This browser does not support in-page voice calls. Please use the text chat instead.";
+      idleNote.classList.remove("hidden");
+    }
+  })();
+  </script>
+</body>
+</html>
