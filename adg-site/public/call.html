@@ -60,47 +60,49 @@
     .zbtn.active .ic{background:#2740b8}
     .zbtn-end .ic{background:#e11d48}.zbtn-end:hover .ic{background:#be123c}
     .zbtn svg{height:1.25rem;width:1.25rem}
-    /* ---- lobby (green room) ---- */
-    .lob{display:grid;grid-template-columns:1fr;border-radius:1rem;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 18px 50px -24px rgba(27,42,77,.4)}
-    @media(min-width:820px){.lob{grid-template-columns:1.02fr .98fr}}
-    .lob-l{background:radial-gradient(ellipse at 50% 16%,#1b2a4d 0%,#0b1220 74%);color:#e8eefc;padding:1.6rem}
-    @media(min-width:640px){.lob-l{padding:2rem}}
-    .lob-r{background:#fff;padding:1.6rem}
-    @media(min-width:640px){.lob-r{padding:2rem}}
-    .lob-eye{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8ea4e8}
-    .lob-h{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;line-height:1.08;margin-top:.35rem;color:#fff}
-    .lob-host{display:flex;align-items:center;gap:.8rem;margin-top:1.15rem}
-    .lob-ava{height:3.4rem;width:3.4rem;border-radius:9999px;background:linear-gradient(140deg,#3651e7,#2740b8);display:grid;place-items:center;flex:none;box-shadow:0 10px 26px rgba(39,64,184,.5)}
-    .lob-ava svg{height:2rem;width:2rem}
-    .lob-host b{color:#fff;font-weight:700;font-family:Montserrat,Inter,sans-serif;font-size:1rem;display:block;line-height:1.2}
-    .lob-host em{color:#9db2f0;font-size:.82rem;font-style:normal}
-    .lob-pres{display:flex;align-items:center;gap:.5rem;margin-top:1.1rem;font-size:.82rem;color:#cdd9fb}
-    .lob-pres i{height:.55rem;width:.55rem;border-radius:999px;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2);flex:none}
-    .lob-dev{margin-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1.15rem}
-    .lob-devlabel{font-size:.72rem;font-weight:700;color:#9db2f0;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.55rem;display:flex;align-items:center;gap:.4rem}
+    /* ---- lobby (joinmypage-style light card) ---- */
+    .lob{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid #e5e7eb;border-radius:1.25rem;overflow:hidden;box-shadow:0 22px 55px -30px rgba(17,24,39,.35)}
+    @media(min-width:820px){.lob{grid-template-columns:1fr 1fr}}
+    .lob-l{padding:1.75rem}
+    @media(min-width:640px){.lob-l{padding:2.25rem}}
+    .lob-r{padding:1.75rem;border-top:1px solid #eef0f3}
+    @media(min-width:640px){.lob-r{padding:2.25rem}}
+    @media(min-width:820px){.lob-r{border-top:0;border-left:1px solid #eef0f3}}
+    .lob-eye{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af}
+    .lob-h{font-family:Montserrat,Inter,system-ui,sans-serif;font-weight:800;font-size:2rem;line-height:1.05;margin-top:.4rem;color:#111827;letter-spacing:-.01em}
+    .lob-hostcard{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;background:#f9fafb;border:1px solid #eef0f3;border-radius:1rem;padding:1rem}
+    .lob-ava{position:relative;height:4rem;width:4rem;border-radius:9999px;background:linear-gradient(140deg,#3651e7,#2740b8);display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(39,64,184,.4)}
+    .lob-ava svg{height:2.3rem;width:2.3rem;color:#fff}
+    .lob-ava::after{content:"";position:absolute;right:-2px;bottom:-2px;height:1.05rem;width:1.05rem;border-radius:9999px;background:#22c55e;border:3px solid #f9fafb}
+    .lob-hostname{font-weight:700;font-family:Montserrat,Inter,sans-serif;color:#111827;font-size:1.15rem;line-height:1.15}
+    .lob-role{color:#9ca3af;font-size:.9rem;margin-top:.1rem}
+    .lob-pres{display:flex;align-items:center;gap:.45rem;margin-top:.4rem;font-size:.9rem;font-weight:600;color:#16a34a}
+    .lob-pres i{height:.6rem;width:.6rem;border-radius:999px;background:#22c55e;flex:none}
+    .lob-dev{margin-top:1.4rem;border-top:1px solid #eef0f3;padding-top:1.25rem}
+    .lob-devlabel{font-size:.74rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.55rem;display:flex;align-items:center;gap:.4rem}
     .lob-devlabel svg{height:.95rem;width:.95rem}
-    .lob-allow{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#2740b8;color:#fff;border:0;cursor:pointer;font-weight:600;font-size:.86rem;padding:.6rem 1.1rem}
-    .lob-allow:hover{background:#1f3399}
+    .lob-allow{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#111827;color:#fff;border:0;cursor:pointer;font-weight:600;font-size:.86rem;padding:.6rem 1.1rem}
+    .lob-allow:hover{background:#000}
     .lob-allow svg{height:1.05rem;width:1.05rem}
-    .lob-sel{width:100%;background:#0f1a30;color:#e8eefc;border:1px solid rgba(255,255,255,.16);border-radius:.55rem;padding:.52rem .6rem;font-size:.85rem}
-    .lob-meter{margin-top:.7rem;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;--mlvl:0}
-    .lob-meter i{display:block;height:100%;width:calc(var(--mlvl)*100%);background:#34d399;transition:width .08s linear}
-    .lob-cam{margin-top:.95rem;display:flex;align-items:center;gap:.45rem;font-size:.77rem;color:#7f93c4}
+    .lob-sel{width:100%;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:.55rem;padding:.55rem .6rem;font-size:.85rem}
+    .lob-meter{margin-top:.7rem;height:6px;border-radius:3px;background:#e5e7eb;overflow:hidden;--mlvl:0}
+    .lob-meter i{display:block;height:100%;width:calc(var(--mlvl)*100%);background:#22c55e;transition:width .08s linear}
+    .lob-cam{margin-top:.95rem;display:flex;align-items:center;gap:.45rem;font-size:.77rem;color:#9ca3af}
     .lob-cam svg{height:1rem;width:1rem;flex:none}
-    .lob-priv{margin-top:1.1rem;font-size:.73rem;color:#6f84b8;line-height:1.5}
-    .lob-priv a{color:#9db2f0;text-decoration:underline}
-    .lob-rh{font-family:Montserrat,Inter,sans-serif;font-weight:700;color:#0b1220;font-size:1.08rem}
+    .lob-priv{margin-top:1.1rem;font-size:.73rem;color:#9ca3af;line-height:1.5}
+    .lob-priv a{color:#6b7280;text-decoration:underline}
+    .lob-rh{font-family:Montserrat,Inter,sans-serif;font-weight:700;color:#111827;font-size:1.1rem}
     .lob-field{margin-top:.8rem}
-    .lob-field label{display:block;font-size:.76rem;font-weight:600;color:#475569;margin-bottom:.25rem}
+    .lob-field label{display:block;font-size:.76rem;font-weight:600;color:#374151;margin-bottom:.25rem}
     .lob-field .req{color:#e11d48}
-    .lob-in{width:100%;border:1px solid #cbd5e1;border-radius:.55rem;padding:.6rem .7rem;font-size:.9rem;color:#0b1220;background:#fff}
-    .lob-in:focus{outline:2px solid var(--dc);outline-offset:1px;border-color:var(--dc)}
+    .lob-in{width:100%;border:1px solid #e5e7eb;border-radius:.5rem;padding:.6rem .7rem;font-size:.9rem;color:#111827;background:#fff}
+    .lob-in:focus{outline:2px solid #16a34a;outline-offset:1px;border-color:#16a34a}
     .lob-phone{display:flex;gap:.4rem}
-    .lob-cc{flex:none;width:9.5rem;border:1px solid #cbd5e1;border-radius:.55rem;padding:.6rem .4rem;font-size:.8rem;background:#fff;color:#0b1220}
-    .lob-join{margin-top:1.25rem;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;background:var(--dc);color:#fff;border:0;cursor:pointer;font-weight:700;font-size:.95rem;padding:.8rem 1rem;box-shadow:0 12px 28px -10px rgba(54,81,231,.7)}
-    .lob-join:hover{background:var(--dc-d)}
+    .lob-cc{flex:none;width:9.5rem;border:1px solid #e5e7eb;border-radius:.5rem;padding:.6rem .4rem;font-size:.8rem;background:#fff;color:#111827}
+    .lob-join{margin-top:1.25rem;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;background:#16a34a;color:#fff;border:0;cursor:pointer;font-weight:600;font-size:1rem;padding:.85rem 1rem;box-shadow:0 12px 26px -12px rgba(22,163,74,.9)}
+    .lob-join:hover{background:#15803d}
     .lob-join:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-    .lob-disc{margin-top:.95rem;font-size:.73rem;line-height:1.55;color:#64748b}
+    .lob-disc{margin-top:.95rem;font-size:.73rem;line-height:1.55;color:#6b7280}
     .lob-err{margin-top:.7rem;font-size:.82rem;color:#e11d48;display:none}
     /* ---- mic-first gate ---- */
     .gate{max-width:30rem;margin:0 auto;text-align:center;background:radial-gradient(ellipse at 50% 18%,#1b2a4d 0%,#0b1220 76%);color:#e8eefc;border-radius:1.1rem;padding:2.4rem 1.6rem;box-shadow:0 18px 50px -24px rgba(27,42,77,.45)}
@@ -169,7 +171,7 @@
   </section>
 
   <!-- CALL -->
-  <section class="bg-white pb-16">
+  <section class="pb-16 pt-4" style="background:#f3f4f6">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
       <!-- GATE (microphone first) -->
@@ -190,11 +192,14 @@
           <div class="lob-l">
             <p class="lob-eye">You're joining</p>
             <h2 class="lob-h">Discovery call</h2>
-            <div class="lob-host">
+            <div class="lob-hostcard">
               <span class="lob-ava"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="48" r="19" fill="#fff"/><path d="M30 94c0-15 13-25 30-25s30 10 30 25z" fill="#fff"/><path d="M33 50a27 27 0 0 1 54 0" stroke="#cdd9fb" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="27" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/><rect x="83" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/><path d="M88 63v5a11 11 0 0 1-11 11h-9" stroke="#cdd9fb" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="67" cy="79" r="3.4" fill="#cdd9fb"/></svg></span>
-              <span><b>Ada</b><em>AI assistant &middot; Discovery advisor</em></span>
+              <div>
+                <div class="lob-hostname">Ada</div>
+                <div class="lob-role">AI assistant &middot; Discovery advisor</div>
+                <div class="lob-pres"><i></i> In the call</div>
+              </div>
             </div>
-            <div class="lob-pres"><i></i> Ada is in the call &mdash; your line is private</div>
             <div class="lob-dev">
               <p class="lob-devlabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg> Microphone</p>
               <button id="lob-allow" class="lob-allow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg> Allow microphone</button>
@@ -204,7 +209,7 @@
               </div>
               <p class="lob-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2m4 0h2a2 2 0 0 1 2 2v2m6-2-6 4 6 4V6z"/><path d="M2 2l20 20"/></svg> Camera off &mdash; this is a voice-only call</p>
             </div>
-            <p class="lob-priv">By joining you agree to the recording and to follow-up by email and phone. <a href="/privacy.html">Privacy</a></p>
+            <p class="lob-priv">Your line is private — just you and Ada. By joining you agree to the recording and to follow-up by email and phone. <a href="/privacy.html">Privacy</a></p>
           </div>
           <div class="lob-r">
             <p class="lob-rh">Enter your details to join</p>
