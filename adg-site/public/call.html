@@ -60,6 +60,48 @@
     .zbtn.active .ic{background:#2740b8}
     .zbtn-end .ic{background:#e11d48}.zbtn-end:hover .ic{background:#be123c}
     .zbtn svg{height:1.25rem;width:1.25rem}
+    /* ---- lobby (green room) ---- */
+    .lob{display:grid;grid-template-columns:1fr;border-radius:1rem;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 18px 50px -24px rgba(27,42,77,.4)}
+    @media(min-width:820px){.lob{grid-template-columns:1.02fr .98fr}}
+    .lob-l{background:radial-gradient(ellipse at 50% 16%,#1b2a4d 0%,#0b1220 74%);color:#e8eefc;padding:1.6rem}
+    @media(min-width:640px){.lob-l{padding:2rem}}
+    .lob-r{background:#fff;padding:1.6rem}
+    @media(min-width:640px){.lob-r{padding:2rem}}
+    .lob-eye{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8ea4e8}
+    .lob-h{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;line-height:1.08;margin-top:.35rem;color:#fff}
+    .lob-host{display:flex;align-items:center;gap:.8rem;margin-top:1.15rem}
+    .lob-ava{height:3.4rem;width:3.4rem;border-radius:9999px;background:linear-gradient(140deg,#3651e7,#2740b8);display:grid;place-items:center;flex:none;box-shadow:0 10px 26px rgba(39,64,184,.5)}
+    .lob-ava svg{height:2rem;width:2rem}
+    .lob-host b{color:#fff;font-weight:700;font-family:Montserrat,Inter,sans-serif;font-size:1rem;display:block;line-height:1.2}
+    .lob-host em{color:#9db2f0;font-size:.82rem;font-style:normal}
+    .lob-pres{display:flex;align-items:center;gap:.5rem;margin-top:1.1rem;font-size:.82rem;color:#cdd9fb}
+    .lob-pres i{height:.55rem;width:.55rem;border-radius:999px;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2);flex:none}
+    .lob-dev{margin-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1.15rem}
+    .lob-devlabel{font-size:.72rem;font-weight:700;color:#9db2f0;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.55rem;display:flex;align-items:center;gap:.4rem}
+    .lob-devlabel svg{height:.95rem;width:.95rem}
+    .lob-allow{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#2740b8;color:#fff;border:0;cursor:pointer;font-weight:600;font-size:.86rem;padding:.6rem 1.1rem}
+    .lob-allow:hover{background:#1f3399}
+    .lob-allow svg{height:1.05rem;width:1.05rem}
+    .lob-sel{width:100%;background:#0f1a30;color:#e8eefc;border:1px solid rgba(255,255,255,.16);border-radius:.55rem;padding:.52rem .6rem;font-size:.85rem}
+    .lob-meter{margin-top:.7rem;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;--mlvl:0}
+    .lob-meter i{display:block;height:100%;width:calc(var(--mlvl)*100%);background:#34d399;transition:width .08s linear}
+    .lob-cam{margin-top:.95rem;display:flex;align-items:center;gap:.45rem;font-size:.77rem;color:#7f93c4}
+    .lob-cam svg{height:1rem;width:1rem;flex:none}
+    .lob-priv{margin-top:1.1rem;font-size:.73rem;color:#6f84b8;line-height:1.5}
+    .lob-priv a{color:#9db2f0;text-decoration:underline}
+    .lob-rh{font-family:Montserrat,Inter,sans-serif;font-weight:700;color:#0b1220;font-size:1.08rem}
+    .lob-field{margin-top:.8rem}
+    .lob-field label{display:block;font-size:.76rem;font-weight:600;color:#475569;margin-bottom:.25rem}
+    .lob-field .req{color:#e11d48}
+    .lob-in{width:100%;border:1px solid #cbd5e1;border-radius:.55rem;padding:.6rem .7rem;font-size:.9rem;color:#0b1220;background:#fff}
+    .lob-in:focus{outline:2px solid var(--dc);outline-offset:1px;border-color:var(--dc)}
+    .lob-phone{display:flex;gap:.4rem}
+    .lob-cc{flex:none;width:9.5rem;border:1px solid #cbd5e1;border-radius:.55rem;padding:.6rem .4rem;font-size:.8rem;background:#fff;color:#0b1220}
+    .lob-join{margin-top:1.25rem;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;background:var(--dc);color:#fff;border:0;cursor:pointer;font-weight:700;font-size:.95rem;padding:.8rem 1rem;box-shadow:0 12px 28px -10px rgba(54,81,231,.7)}
+    .lob-join:hover{background:var(--dc-d)}
+    .lob-join:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+    .lob-disc{margin-top:.95rem;font-size:.73rem;line-height:1.55;color:#64748b}
+    .lob-err{margin-top:.7rem;font-size:.82rem;color:#e11d48;display:none}
     /* transcript */
     .ztrans{margin-top:1rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#fff;max-height:16rem;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
     .vmsg{max-width:86%;padding:.55rem .85rem;border-radius:1rem;font-size:.92rem;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
@@ -115,32 +157,90 @@
 
   <!-- CALL -->
   <section class="bg-white pb-16">
-    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
-        <!-- IDLE / CONSENT -->
-        <div id="stage-idle" class="px-2 py-8 text-center sm:px-6">
-          <div class="mx-auto avatar" aria-hidden="true">
-            <span class="ring r1"></span><span class="ring r2"></span>
-            <div class="avatar-face">
-              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="48" r="19" fill="#fff"/>
-                <path d="M30 94c0-15 13-25 30-25s30 10 30 25z" fill="#fff"/>
-                <path d="M33 50a27 27 0 0 1 54 0" stroke="#cdd9fb" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <rect x="27" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/>
-                <rect x="83" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/>
-                <path d="M88 63v5a11 11 0 0 1-11 11h-9" stroke="#cdd9fb" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <circle cx="67" cy="79" r="3.4" fill="#cdd9fb"/>
-              </svg>
+      <!-- LOBBY (green room) -->
+      <div id="stage-lobby">
+        <div class="lob">
+          <div class="lob-l">
+            <p class="lob-eye">You're joining</p>
+            <h2 class="lob-h">Discovery call</h2>
+            <div class="lob-host">
+              <span class="lob-ava"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="48" r="19" fill="#fff"/><path d="M30 94c0-15 13-25 30-25s30 10 30 25z" fill="#fff"/><path d="M33 50a27 27 0 0 1 54 0" stroke="#cdd9fb" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="27" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/><rect x="83" y="48" width="10" height="17" rx="4.5" fill="#cdd9fb"/><path d="M88 63v5a11 11 0 0 1-11 11h-9" stroke="#cdd9fb" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="67" cy="79" r="3.4" fill="#cdd9fb"/></svg></span>
+              <span><b>Ada</b><em>AI assistant &middot; Discovery advisor</em></span>
             </div>
-            <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="lob-pres"><i></i> Ada is in the call &mdash; your line is private</div>
+            <div class="lob-dev">
+              <p class="lob-devlabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg> Microphone</p>
+              <button id="lob-allow" class="lob-allow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg> Allow microphone</button>
+              <div id="lob-devwrap" class="hidden">
+                <select id="lob-mic" class="lob-sel" aria-label="Microphone"></select>
+                <div class="lob-meter" id="lob-meter" aria-hidden="true"><i></i></div>
+              </div>
+              <p class="lob-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2m4 0h2a2 2 0 0 1 2 2v2m6-2-6 4 6 4V6z"/><path d="M2 2l20 20"/></svg> Camera off &mdash; this is a voice-only call</p>
+            </div>
+            <p class="lob-priv">By joining you agree to the recording and to follow-up by email and phone. <a href="/privacy.html">Privacy</a></p>
           </div>
-          <h2 class="font-display mt-6 text-xl font-bold text-brand-900">Start a voice call with Ada</h2>
-          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">Ada is Asset Data Group's <b>AI assistant</b> — not a person. The call is <b>recorded and transcribed</b> so a specialist can follow up by email. You can end it any time.</p>
-          <button id="btn-start" class="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg" style="background:var(--dc)">Allow microphone &amp; start <span aria-hidden="true">↗</span></button>
-          <p id="idle-note" class="mt-4 hidden text-sm text-rose-600"></p>
-          <p class="mx-auto mt-5 max-w-md text-xs text-slate-400">Prefer to type? <a href="/talk" class="font-semibold" style="color:var(--dc-d)">Chat with Ada instead →</a></p>
+          <div class="lob-r">
+            <p class="lob-rh">Enter your details to join</p>
+            <p style="font-size:.82rem;color:#64748b;margin-top:.3rem">Ada will have a short spoken conversation with you, then a specialist follows up.</p>
+            <form id="lob-form" novalidate>
+              <div class="lob-field">
+                <label for="lob-name">Your name <span class="req">*</span></label>
+                <input id="lob-name" class="lob-in" type="text" autocomplete="name" placeholder="Jordan Lee" required />
+              </div>
+              <div class="lob-field">
+                <label for="lob-email">Work email <span class="req">*</span></label>
+                <input id="lob-email" class="lob-in" type="email" autocomplete="email" placeholder="you@company.com" required />
+              </div>
+              <div class="lob-field">
+                <label for="lob-phone">Phone <span class="req">*</span></label>
+                <div class="lob-phone">
+                  <select id="lob-cc" class="lob-cc" aria-label="Country code">
+              <option value="+1">United States (+1)</option>
+              <option value="+1">Canada (+1)</option>
+              <option value="+44">United Kingdom (+44)</option>
+              <option value="+353">Ireland (+353)</option>
+              <option value="+61">Australia (+61)</option>
+              <option value="+64">New Zealand (+64)</option>
+              <option value="+91">India (+91)</option>
+              <option value="+65">Singapore (+65)</option>
+              <option value="+971">UAE (+971)</option>
+              <option value="+972">Israel (+972)</option>
+              <option value="+49">Germany (+49)</option>
+              <option value="+33">France (+33)</option>
+              <option value="+34">Spain (+34)</option>
+              <option value="+39">Italy (+39)</option>
+              <option value="+31">Netherlands (+31)</option>
+              <option value="+46">Sweden (+46)</option>
+              <option value="+41">Switzerland (+41)</option>
+              <option value="+52">Mexico (+52)</option>
+              <option value="+55">Brazil (+55)</option>
+              <option value="+27">South Africa (+27)</option>
+              <option value="+81">Japan (+81)</option>
+              <option value="+82">South Korea (+82)</option>
+              <option value="+86">China (+86)</option>
+              <option value="+other">Other / international</option>
+                  </select>
+                  <input id="lob-phone" class="lob-in" type="tel" autocomplete="tel-national" placeholder="201-555-0123" required />
+                </div>
+              </div>
+              <div class="lob-field">
+                <label for="lob-comments">Comments <span style="color:#94a3b8;font-weight:400">(optional)</span></label>
+                <input id="lob-comments" class="lob-in" type="text" placeholder="Anything we should know?" />
+              </div>
+              <button id="lob-join" class="lob-join" type="submit">Join now <span aria-hidden="true">&#8599;</span></button>
+              <p id="lob-err" class="lob-err" role="alert"></p>
+              <p class="lob-disc">You'll be speaking with <b>Ada, an AI assistant</b> (not a person), and the call is <b>recorded and transcribed</b> so a specialist can follow up. Share only a description of your operational workflow &mdash; never passwords, account numbers, or an actual dataset. Not legal, financial, or tax advice.</p>
+              <p style="font-size:.74rem;color:#94a3b8;margin-top:.6rem">Prefer to type? <a href="/talk" style="color:var(--dc-d);font-weight:600">Chat with Ada instead &rarr;</a></p>
+            </form>
+          </div>
         </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <div id="call-card" class="hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
 
         <!-- LIVE -->
         <div id="stage-live" class="hidden">
@@ -199,9 +299,8 @@
             <button id="btn-again" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Start another call</button>
           </div>
         </div>
-
       </div>
-      <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">Ada is Asset Data Group's AI assistant, not a person. The call is recorded and transcribed so a specialist can follow up. Please share only a description of your operational workflow — never passwords, account numbers, or an actual dataset. This is not legal, financial, or tax advice. Prefer email? Write to <a href="mailto:contact@assetdatagrp.com" class="font-semibold" style="color:var(--dc-d)">contact@assetdatagrp.com</a>.</p>
+            <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">Ada is Asset Data Group's AI assistant, not a person. The call is recorded and transcribed so a specialist can follow up. Please share only a description of your operational workflow — never passwords, account numbers, or an actual dataset. This is not legal, financial, or tax advice. Prefer email? Write to <a href="mailto:contact@assetdatagrp.com" class="font-semibold" style="color:var(--dc-d)">contact@assetdatagrp.com</a>.</p>
     </div>
   </section>
 
@@ -255,7 +354,7 @@
       mm.addEventListener("click",function(e){ if(e.target.tagName==="A") mm.classList.add("hidden"); }); }
   })();
 
-  // ---- Voice assistant (OpenAI Realtime over WebRTC) ----
+  // ---- Voice assistant: green-room lobby + OpenAI Realtime over WebRTC ----
   (function(){
     "use strict";
     var MAX_CALL_MS = 10*60*1000;
@@ -264,14 +363,14 @@
     var INSTRUCTIONS =
       "Your name is Ada. You are Asset Data Group's AI voice assistant. Asset Data Group helps organizations turn their operational workflow — the digital footprint behind how they work — into a licensed, de-identified, revenue-generating asset, with no upfront cost, and the owner approves every transaction. " +
       "Speak naturally, warmly, and briefly — one short question at a time, usually one or two sentences. You are an AI, not a person; if asked, say so plainly and that your name is Ada. " +
-      "Goal: quickly understand (1) what the caller's company does, (2) what operational workflow and records they have and roughly how much / how many years, (3) whether they own the rights to license it, (4) whether it includes personal, health, or regulated information, and (5) their timeline. Then get their name and a valid work email (phone optional) and confirm a specialist may follow up. " +
+      "Goal: quickly understand (1) what the caller's company does, (2) what operational workflow and records they have and roughly how much / how many years, (3) whether they own the rights to license it, (4) whether it includes personal, health, or regulated information, and (5) their timeline. Then confirm a specialist may follow up. " +
       "Honesty rules: never guarantee a sale, price, or buyer; if asked about value, say the market for licensing operational workflow data typically runs in the low-to-mid six figures but it is only an estimate that depends on volume, uniqueness, quality, and rights. Never name specific buyers or AI labs. If personal, health (PHI), or controlled (CUI) information is involved, say it can often still work but needs de-identification and legal review first, and some heavily regulated data may not be a fit. You are not a lawyer and give no legal, financial, or tax advice. Only ever take a description — never passwords, account numbers, or an actual dataset. " +
-      "When you have the caller's name, a valid email, and a basic sense of their workflow, call the capture_lead function exactly once with what you learned. After it succeeds, briefly thank them, say a specialist will follow up by email, and invite them to end the call. Keep the whole call under about five minutes.";
+      "When you understand their workflow, call the capture_lead function exactly once with what you learned. After it succeeds, briefly thank them, say a specialist will follow up, and invite them to end the call. Keep the whole call under about five minutes.";
 
     var TOOLS = [{
       type: "function",
       name: "capture_lead",
-      description: "Record the caller's details. Call once when you have their name, a valid email, and a basic understanding of their operational workflow.",
+      description: "Record the caller's details. Call once when you understand their operational workflow. Use the contact details already provided before the call.",
       parameters: { type: "object", properties: {
         name:{type:"string"}, email:{type:"string"}, phone:{type:"string"}, company:{type:"string"},
         industry:{type:"string"}, dataTypes:{type:"string"}, volume:{type:"string"}, ownsRights:{type:"string"},
@@ -279,15 +378,29 @@
       }, required:["name","email"] }
     }];
 
-    var stageIdle=document.getElementById("stage-idle");
+    // ---- elements ----
+    var stageLobby=document.getElementById("stage-lobby");
+    var callCard=document.getElementById("call-card");
     var stageLive=document.getElementById("stage-live");
     var stageEnded=document.getElementById("stage-ended");
-    var btnStart=document.getElementById("btn-start");
+    // lobby
+    var lobForm=document.getElementById("lob-form");
+    var lobName=document.getElementById("lob-name");
+    var lobEmail=document.getElementById("lob-email");
+    var lobCC=document.getElementById("lob-cc");
+    var lobPhone=document.getElementById("lob-phone");
+    var lobComments=document.getElementById("lob-comments");
+    var lobJoin=document.getElementById("lob-join");
+    var lobErr=document.getElementById("lob-err");
+    var lobAllow=document.getElementById("lob-allow");
+    var lobDevwrap=document.getElementById("lob-devwrap");
+    var lobMic=document.getElementById("lob-mic");
+    var lobMeter=document.getElementById("lob-meter");
+    // live / ended
     var btnEnd=document.getElementById("btn-end");
     var btnMute=document.getElementById("btn-mute");
     var btnCap=document.getElementById("btn-cap");
     var btnAgain=document.getElementById("btn-again");
-    var idleNote=document.getElementById("idle-note");
     var endedNote=document.getElementById("ended-note");
     var statusEl=document.getElementById("live-status");
     var avatarEl=document.getElementById("avatar");
@@ -297,18 +410,24 @@
     var capText=document.getElementById("cap-text");
     var ztrans=document.getElementById("ztrans");
 
+    var JOIN_HTML='Join now <span aria-hidden="true">&#8599;</span>';
+
     var pc=null, dc=null, micStream=null, remoteAudio=null, ac=null, dest=null, recorder=null;
     var anAI=null, anMic=null, aiBuf=null, micBuf=null, aiLevel=0, micLevel=0, rafId=0;
     var chunks=[], transcript=[], sessionId="", leadSaved=false, startedAt=0, callTimer=null, muted=false, ended=false;
-    var userItems={};
+    var userItems={}, lobbyLead=null, micReady=false;
+    var lobAc=null, lobAn=null, lobBuf=null, lobRaf=0;
 
-    function show(stage){ stageIdle.classList.toggle("hidden",stage!=="idle"); stageLive.classList.toggle("hidden",stage!=="live"); stageEnded.classList.toggle("hidden",stage!=="ended"); }
-    function setStatus(t){ if(statusEl) statusEl.textContent=t; }
-    function caption(role,text){
-      if(!text) return;
-      capWrap.style.display="block";
-      capText.textContent = (role==="assistant"?"Ada: ":"You: ")+text;
+    function show(stage){
+      stageLobby.classList.toggle("hidden", stage!=="lobby");
+      callCard.classList.toggle("hidden", stage==="lobby");
+      stageLive.classList.toggle("hidden", stage!=="live");
+      stageEnded.classList.toggle("hidden", stage!=="ended");
     }
+    function setStatus(t){ if(statusEl) statusEl.textContent=t; }
+    function showErr(m){ lobErr.textContent=m; lobErr.style.display="block"; }
+    function resetJoinBtn(){ lobJoin.disabled=false; lobJoin.innerHTML=JOIN_HTML; }
+    function caption(role,text){ if(!text) return; capWrap.style.display="block"; capText.textContent=(role==="assistant"?"Ada: ":"You: ")+text; }
     function addTurn(role,text){
       if(!text) return;
       transcript.push({role:role,text:text});
@@ -316,7 +435,6 @@
       ztrans.appendChild(d); ztrans.scrollTop=ztrans.scrollHeight;
       caption(role,text);
     }
-
     function newSessionId(){
       try { return "voice-"+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)); }
       catch(e){ return "voice-"+Date.now().toString(36); }
@@ -327,6 +445,45 @@
       return "";
     }
     function rms(buf){ var s=0; for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; s+=v*v; } return Math.sqrt(s/buf.length); }
+
+    // ---- lobby mic test ----
+    function stopLobMeter(){
+      if(lobRaf){ cancelAnimationFrame(lobRaf); lobRaf=0; }
+      try{ if(lobAc && lobAc.state!=="closed") lobAc.close(); }catch(e){}
+      lobAc=null; lobAn=null;
+    }
+    function lobMeterLoop(){
+      if(!lobAn) return;
+      lobAn.getByteTimeDomainData(lobBuf);
+      lobMeter.style.setProperty("--mlvl",(Math.min(1,rms(lobBuf)*9)).toFixed(3));
+      lobRaf=requestAnimationFrame(lobMeterLoop);
+    }
+    async function acquireMic(deviceId){
+      try{
+        if(micStream){ micStream.getTracks().forEach(function(t){ t.stop(); }); }
+        micStream=await navigator.mediaDevices.getUserMedia({ audio: deviceId?{deviceId:{exact:deviceId}}:true });
+      }catch(e){ micReady=false; throw e; }
+      micReady=true;
+      try{
+        var devs=await navigator.mediaDevices.enumerateDevices();
+        var mics=devs.filter(function(d){ return d.kind==="audioinput"; });
+        if(mics.length){
+          lobMic.innerHTML="";
+          mics.forEach(function(d,idx){ var o=document.createElement("option"); o.value=d.deviceId; o.textContent=d.label||("Microphone "+(idx+1)); lobMic.appendChild(o); });
+          var cur=micStream.getAudioTracks()[0]; var set=cur&&cur.getSettings&&cur.getSettings().deviceId;
+          if(set) lobMic.value=set;
+        }
+      }catch(e){}
+      lobAllow.classList.add("hidden"); lobDevwrap.classList.remove("hidden");
+      stopLobMeter();
+      try{
+        lobAc=new (window.AudioContext||window.webkitAudioContext)();
+        var src=lobAc.createMediaStreamSource(micStream);
+        lobAn=lobAc.createAnalyser(); lobAn.fftSize=512; lobBuf=new Uint8Array(lobAn.fftSize);
+        src.connect(lobAn); lobMeterLoop();
+      }catch(e){}
+    }
+
     function meters(){
       if(ended) return;
       if(anAI){ anAI.getByteTimeDomainData(aiBuf); aiLevel=aiLevel*0.6+rms(aiBuf)*0.4;
@@ -337,14 +494,52 @@
       rafId=requestAnimationFrame(meters);
     }
 
-    async function start(){
-      idleNote.classList.add("hidden");
-      btnStart.disabled=true; btnStart.style.opacity=".6";
-      sessionId=newSessionId(); transcript=[]; chunks=[]; leadSaved=false; ended=false; userItems={};
-      ztrans.innerHTML=""; capWrap.style.display="none";
-      try { micStream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
-      catch(e){ idleNote.textContent="We need microphone access to start a voice call. Please allow it and try again — or use the text chat."; idleNote.classList.remove("hidden"); btnStart.disabled=false; btnStart.style.opacity="1"; return; }
+    function buildInstructions(){
+      var b=INSTRUCTIONS;
+      if(lobbyLead && lobbyLead.name){
+        b+=" The caller already provided their contact details before joining: name \""+lobbyLead.name+"\", email \""+lobbyLead.email+"\", phone \""+lobbyLead.phone+"\". Greet them by first name and do not ask again for their name, email, or phone. Still call capture_lead once near the end with these exact contact details plus what you learn about their company and operational workflow.";
+        if(lobbyLead.comments) b+=" They added this note when joining: \""+lobbyLead.comments+"\".";
+      }
+      return b;
+    }
+
+    // ---- join ----
+    lobForm.addEventListener("submit", async function(e){
+      e.preventDefault();
+      lobErr.style.display="none";
+      var name=lobName.value.trim(), email=lobEmail.value.trim(), ph=lobPhone.value.trim(), cc=lobCC.value;
+      if(name.length<2){ showErr("Please enter your name."); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showErr("Please enter a valid email address."); return; }
+      if(ph.replace(/\D/g,"").length<6){ showErr("Please enter a valid phone number."); return; }
+      lobJoin.disabled=true; lobJoin.textContent="Connecting…";
+      if(!micReady){
+        try{ await acquireMic(); }
+        catch(err){ resetJoinBtn(); showErr("We need microphone access to join the call. Please allow it and try again — or use the text chat."); return; }
+      }
+      lobbyLead={ name:name, email:email, phone:(cc==="+other"?"":cc+" ")+ph, comments:lobComments.value.trim() };
+      sessionId=newSessionId();
+      stopLobMeter();
+      try{
+        await fetch("/.netlify/functions/realtime-finalize",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ type:"prejoin", sessionId:sessionId, lead:lobbyLead })});
+      }catch(e){}
+      connect();
+    });
+    lobAllow.addEventListener("click", async function(){
+      lobErr.style.display="none";
+      try{ await acquireMic(); }
+      catch(err){ showErr("We couldn't access your microphone. Please allow it in your browser, or use the text chat."); }
+    });
+    lobMic.addEventListener("change", async function(){
+      try{ await acquireMic(lobMic.value); }catch(err){}
+    });
+
+    async function connect(){
+      transcript=[]; chunks=[]; leadSaved=false; ended=false; userItems={}; muted=false;
+      ztrans.innerHTML=""; capWrap.style.display="none"; ztrans.classList.add("hidden"); btnCap.classList.remove("active");
+      selfTile.classList.remove("muted"); btnMute.classList.remove("active"); muteLabel.textContent="Mute";
       show("live"); setStatus("Connecting…");
+      if(!micStream){ fail("We lost the microphone connection. Please try again."); return; }
       var key;
       try {
         var tr=await fetch("/.netlify/functions/realtime-session",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
@@ -399,7 +594,7 @@
       try {
         dc.send(JSON.stringify({ type:"session.update", session:{
           type:"realtime",
-          instructions: INSTRUCTIONS,
+          instructions: buildInstructions(),
           audio:{ input:{ transcription:{ model:"gpt-4o-transcribe" }, turn_detection:{ type:"server_vad" } }, output:{ voice:"marin" } },
           tools: TOOLS,
           tool_choice:"auto"
@@ -427,7 +622,8 @@
 
     async function handleTool(m){
       if(m.name!=="capture_lead") return;
-      var args={}; try{ args=JSON.parse(m.arguments||"{}"); }catch(e){}
+      var parsed={}; try{ parsed=JSON.parse(m.arguments||"{}"); }catch(e){}
+      var args=lobbyLead ? Object.assign({ name:lobbyLead.name, email:lobbyLead.email, phone:lobbyLead.phone }, parsed) : parsed;
       var ok=false;
       try {
         var r=await fetch("/.netlify/functions/realtime-finalize",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -443,8 +639,9 @@
 
     function fail(msg){
       cleanup();
-      show("idle"); btnStart.disabled=false; btnStart.style.opacity="1";
-      idleNote.textContent=msg; idleNote.classList.remove("hidden");
+      show("lobby"); micReady=false;
+      lobAllow.classList.remove("hidden"); lobDevwrap.classList.add("hidden");
+      resetJoinBtn(); showErr(msg);
     }
 
     function cleanup(){
@@ -454,7 +651,7 @@
       try{ if(pc) pc.close(); }catch(e){}
       try{ if(micStream) micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
       try{ if(ac && ac.state!=="closed") ac.close(); }catch(e){}
-      dc=null; pc=null; micStream=null; anAI=null; anMic=null;
+      dc=null; pc=null; micStream=null; anAI=null; anMic=null; micReady=false;
     }
 
     function blobToBase64(blob){
@@ -494,15 +691,17 @@
       cleanup();
       endedNote.textContent = leadSaved
         ? "Your details were captured — a specialist will follow up by email."
-        : (reason==="time"
-            ? "We reached the time limit for this call. If you did not leave your details, please use the text chat or email us."
-            : "Thanks for calling. If you did not leave your details, you can use the text chat or email contact@assetdatagrp.com.");
+        : "Thanks for calling. Your details were saved when you joined, so a specialist can still follow up.";
       show("ended");
     }
 
-    btnStart.addEventListener("click", start);
     btnEnd.addEventListener("click", function(){ endCall("user"); });
-    btnAgain.addEventListener("click", function(){ show("idle"); btnStart.disabled=false; btnStart.style.opacity="1"; idleNote.classList.add("hidden"); });
+    btnAgain.addEventListener("click", function(){
+      lobbyLead=null; micReady=false;
+      lobAllow.classList.remove("hidden"); lobDevwrap.classList.add("hidden");
+      lobErr.style.display="none"; resetJoinBtn();
+      show("lobby");
+    });
     btnMute.addEventListener("click", function(){
       if(!micStream) return;
       muted=!muted;
@@ -515,13 +714,23 @@
       ztrans.classList.toggle("hidden");
       btnCap.classList.toggle("active",!ztrans.classList.contains("hidden"));
     });
-    window.addEventListener("beforeunload", function(){ try{ if(!ended){ cleanup(); } }catch(e){} });
+    window.addEventListener("beforeunload", function(){
+      try{
+        if(sessionId && !ended){
+          var body=JSON.stringify({ type:"recording", sessionId:sessionId, transcript:transcript, durationSec:Math.round((Date.now()-(startedAt||Date.now()))/1000) });
+          if(navigator.sendBeacon) navigator.sendBeacon("/.netlify/functions/realtime-finalize", new Blob([body],{type:"application/json"}));
+          cleanup();
+        }
+      }catch(e){}
+    });
 
     if(!navigator.mediaDevices || !window.RTCPeerConnection){
-      btnStart.disabled=true; btnStart.style.opacity=".6";
-      idleNote.textContent="This browser does not support in-page voice calls. Please use the text chat instead.";
-      idleNote.classList.remove("hidden");
+      lobJoin.disabled=true; lobAllow.disabled=true;
+      lobErr.textContent="This browser does not support in-page voice calls. Please use the text chat instead.";
+      lobErr.style.display="block";
     }
+
+    show("lobby");
   })();
   </script>
 </body>

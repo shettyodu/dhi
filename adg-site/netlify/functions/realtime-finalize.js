@@ -30,6 +30,8 @@ function store() {
   const token = process.env.NETLIFY_BLOBS_TOKEN || process.env.BLOBS_TOKEN;
   return siteID && token ? getStore({ name: STORE, siteID, token }) : getStore(STORE);
 }
+async function readLead(sid) { try { return await store().get(`${sid}/lead.json`, { type: "json" }); } catch (e) { return null; } }
+async function writeLead(sid, rec) { try { await store().setJSON(`${sid}/lead.json`, rec); } catch (e) { console.error("lead store:", e.message); } }
 function slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48); }
 function clip(s, n) { return String(s == null ? "" : s).trim().slice(0, n || 2000); }
 
@@ -57,22 +59,47 @@ exports.handler = async (event) => {
   const dur = Math.max(0, Math.min(Number(body.durationSec) || 0, 86400));
 
   try {
-    if (body.type === "lead") {
+    // Lobby "Join now": save the caller's contact up front so a no-show is still a
+    // lead. No email yet — the single notification is sent when the call is
+    // qualified (type:"lead") or, failing that, when it ends (type:"recording").
+    if (body.type === "prejoin") {
       const lead = body.lead || {};
       const name = clip(lead.name, 120);
       const email = clip(lead.email, 160);
+      const phone = clip(lead.phone, 60);
+      if (!name || !EMAIL_RE.test(email) || !phone) {
+        return { statusCode: 400, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ error: "A name, valid email, and phone number are required." }) };
+      }
+      await writeLead(sessionId, {
+        sessionId, name, email, phone,
+        company: clip(lead.company, 160), comments: clip(lead.comments, 1000),
+        joinedAt: new Date().toISOString(), submitted: false,
+      });
+      return { statusCode: 200, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, sessionId }) };
+    }
+
+    if (body.type === "lead") {
+      const stored = (await readLead(sessionId)) || {};
+      const lead = body.lead || {};
+      // Prefer what the model captured, fall back to the contact given in the lobby.
+      const name = clip(lead.name, 120) || clip(stored.name, 120);
+      const email = clip(lead.email, 160) || clip(stored.email, 160);
+      const phone = clip(lead.phone, 60) || clip(stored.phone, 60);
       if (!name || !EMAIL_RE.test(email)) {
         return { statusCode: 400, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ error: "A name and valid email are required." }) };
       }
       // Store the transcript snapshot (best-effort).
       try { await store().setJSON(`${sessionId}/transcript.json`, { sessionId, durationSec: dur, transcript: body.transcript || [], at: new Date().toISOString() }); } catch (e) { console.error("voice transcript store:", e.message); }
+      // Mark this session's lead as submitted so the end-of-call fallback does not resend.
+      await writeLead(sessionId, { ...stored, sessionId, name, email, phone, submitted: true, qualifiedAt: new Date().toISOString() });
 
       const res = await submitLead({
         type: "voice-intake",
-        source: "AI voice assistant",
+        source: "AI voice assistant — call qualified",
         name, email,
-        company: clip(lead.company, 160),
-        Phone: clip(lead.phone, 60),
+        company: clip(lead.company, 160) || clip(stored.company, 160),
+        Phone: phone,
+        "Joined lobby": clip(stored.comments, 1000),
         Industry: clip(lead.industry, 300),
         "Data types": clip(lead.dataTypes, 600),
         "Volume / history": clip(lead.volume, 300),
@@ -107,6 +134,21 @@ exports.handler = async (event) => {
           } catch (e) { console.error("voice audio store:", e.message); audioSkipped = "error"; }
         }
       }
+      // Fallback: the caller joined (contact saved) but the call ended before it was
+      // qualified. Submit the lobby contact once so the lead is never lost.
+      try {
+        const ld = await readLead(sessionId);
+        if (ld && ld.email && EMAIL_RE.test(ld.email) && !ld.submitted) {
+          await submitLead({
+            type: "voice-intake",
+            source: "AI voice assistant — joined, call ended early",
+            name: ld.name, email: ld.email, Phone: ld.phone || "",
+            company: ld.company || "", Notes: ld.comments || "",
+            "Call length (s)": String(dur), "Voice session": sessionId, "Voice transcript": tText,
+          });
+          await writeLead(sessionId, { ...ld, submitted: true, endedAt: new Date().toISOString() });
+        }
+      } catch (e) { console.error("recording fallback submit:", e.message); }
       return { statusCode: 200, headers: { ...cors, "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, sessionId, audioStored, audioSkipped }) };
     }
 
