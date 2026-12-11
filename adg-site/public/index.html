@@ -46,8 +46,9 @@
     /* value carousel */
     .adgc{position:relative;max-width:60rem;margin:0 auto;padding:0 3rem}
     .adgc-vp{overflow:hidden;border-radius:1rem}
-    .adgc-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    .adgc-track{display:flex;align-items:center;transition:transform .5s cubic-bezier(.4,0,.2,1)}
     .adgc-slide{flex:0 0 100%;min-width:0}
+    .adgc-img{display:block;width:100%;height:auto;border-radius:1rem}
     .adgc-card{border:1px solid #e2e8f0;background:#fff;border-radius:1rem;padding:1.5rem;box-shadow:0 12px 34px -14px rgba(27,42,77,.18);min-height:16rem;display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;text-align:center}
     .adgc-art{position:relative;border-radius:.85rem;overflow:hidden;background:linear-gradient(135deg,#eef1fe 0%,#dbe2fb 100%);aspect-ratio:16/10}
     .adgc-art svg{display:block;width:100%;height:100%}
@@ -163,43 +164,12 @@
               </div>
             </div>
             <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-              <div class="adgc-card">
-                <div class="adgc-art">
-                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="26" y="30" width="22" height="22" rx="5" fill="#fff" opacity=".4"/><circle cx="286" cy="48" r="7" fill="#2740b8" opacity=".25"/><rect x="272" y="140" width="24" height="24" rx="6" fill="#fff" opacity=".4"/>
-                    <rect x="40" y="52" width="150" height="96" rx="14" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
-                    <g transform="translate(96,100) scale(2.6) translate(-12,-12)" stroke="#2740b8" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></g>
-                    <path d="M190 100 H246" stroke="#2740b8" stroke-width="2.4" stroke-dasharray="4 5" marker-end="url(#adgArr)"/>
-                    <defs><marker id="adgArr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2740b8"/></marker></defs>
-                    <g transform="translate(248,86)"><rect x="0" y="0" width="56" height="28" rx="8" fill="#2740b8"/><path d="M28 6 l8 3 v5c0 5-4 8-8 9 -4-1-8-4-8-9 V9z" fill="#fff"/></g>
-                    <rect x="54" y="168" width="212" height="22" rx="11" fill="#2740b8"/><text x="160" y="183" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">STAYS IN YOUR ENVIRONMENT</text>
-                  </svg>
-                </div>
-                <div class="adgc-copy">
-                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
-                  <p class="adgc-t">Prepared inside your environment</p>
-                  <p class="adgc-b">De-identification runs where your systems live, so only de-identified information ever leaves your environment — your underlying records stay with you.</p>
-                </div>
-              </div>
+              <img class="adgc-img" src="assets/img/slide-deidentified-nda.webp" width="2000" height="1007" loading="lazy" decoding="async" alt="De-identified data, protected by NDA. Customer, employee and partner details are redacted before anything leaves, so a lab licenses the work and not the people." />
             </div>
-            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-              <div class="adgc-card">
-                <div class="adgc-art">
-                  <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="26" y="28" width="20" height="20" rx="5" fill="#fff" opacity=".45"/><circle cx="40" cy="160" r="8" fill="#2740b8" opacity=".18"/><rect x="276" y="30" width="24" height="24" rx="6" fill="#fff" opacity=".4"/>
-                    <rect x="104" y="44" width="112" height="112" rx="26" fill="#fff" stroke="#c7d2fb" stroke-width="2"/>
-                    <g transform="translate(160,98) scale(3.5) translate(-12,-12)" stroke="#2740b8" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></g>
-                    <rect x="90" y="170" width="140" height="22" rx="11" fill="#2740b8"/><text x="160" y="185" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">PAID ONLY ON CLOSE</text>
-                  </svg>
-                </div>
-                <div class="adgc-copy">
-                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-                  <p class="adgc-t">No upfront cost</p>
-                  <p class="adgc-b">We are paid only when a licensing transaction closes and you are paid, so our compensation is tied directly to your outcome.</p>
-                </div>
-              </div>
+                        <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+              <img class="adgc-img" src="assets/img/slide-no-upfront-cost.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="No upfront cost. We are paid only when a licensing transaction closes and you are paid, so our compensation is tied directly to your outcome." />
             </div>
-            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+                        <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
               <div class="adgc-card">
                 <div class="adgc-art">
                   <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
