@@ -32,6 +32,28 @@
     .hero-sq{position:absolute;border-radius:6px;background:#dfe5fb}
     .mono{display:grid;place-items:center;height:3.5rem;width:3.5rem;flex:none;border-radius:9999px;background:var(--dc);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
     .loc{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:600;color:var(--dc-d);background:var(--dc-l);border-radius:999px;padding:.12rem .55rem}
+    /* value carousel */
+    .adgc{position:relative;max-width:48rem;margin:0 auto;padding:0 3rem}
+    .adgc-vp{overflow:hidden;border-radius:1rem}
+    .adgc-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    .adgc-slide{flex:0 0 100%;min-width:0}
+    .adgc-card{border:1px solid #e2e8f0;background:#fff;border-radius:1rem;padding:2.25rem 1.75rem;box-shadow:0 1px 2px rgba(15,23,42,.05);min-height:16rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .adgc-ico{display:grid;place-items:center;height:3rem;width:3rem;flex:none;border-radius:9999px;background:var(--dc-l);color:var(--dc-d);margin-bottom:1rem}
+    .adgc-ico svg{height:1.5rem;width:1.5rem}
+    .adgc-t{font-family:Montserrat,Inter,sans-serif;font-weight:700;font-size:1.2rem;color:#0b1220}
+    .adgc-b{margin-top:.6rem;max-width:34rem;color:#475569;line-height:1.65;font-size:1rem}
+    .adgc-ctrl{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;height:2.5rem;width:2.5rem;border-radius:9999px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.08);color:var(--dc-d);cursor:pointer;z-index:2}
+    .adgc-ctrl:hover{background:var(--dc-l)}
+    .adgc-ctrl:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+    .adgc-ctrl svg{height:1.1rem;width:1.1rem}
+    .adgc-prev{left:0}.adgc-next{right:0}
+    .adgc-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.25rem}
+    .adgc-dot{height:.55rem;width:.55rem;border-radius:9999px;background:#cbd5e1;border:0;padding:0;cursor:pointer;transition:background .2s,width .2s}
+    .adgc-dot[aria-current="true"]{background:var(--dc);width:1.5rem}
+    .adgc-dot:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+    .adgc-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:640px){.adgc{padding:0 2.25rem}.adgc-card{padding:1.75rem 1.1rem}.adgc-t{font-size:1.1rem}.adgc-b{font-size:.95rem}}
+    @media(prefers-reduced-motion:reduce){.adgc-track{transition:none}}
   </style>
 </head>
 <body id="top" class="bg-slate-50 text-slate-700 antialiased">
@@ -158,6 +180,65 @@
     </div>
   </section>
 
+  <!-- VALUE CAROUSEL -->
+  <section class="border-t border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs font-bold uppercase tracking-[0.18em]" style="color:var(--dc-d)">What we stand for</p>
+      <h2 class="font-display mt-2 text-center text-2xl font-bold text-brand-900">Built around your control and your upside</h2>
+      <div class="adgc mt-8" aria-roledescription="carousel" aria-label="What Asset Data Group stands for">
+        <div class="adgc-vp">
+          <div class="adgc-track">
+            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+              <div class="adgc-card">
+                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <p class="adgc-t">You stay in control</p>
+                <p class="adgc-b">You keep ownership and approve every deal. We license a de-identified copy of your data, and nothing moves forward without your approval.</p>
+              </div>
+            </div>
+            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+              <div class="adgc-card">
+                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
+                <p class="adgc-t">De-identified where your data lives</p>
+                <p class="adgc-b">Our de-identification runs where your data lives, so only de-identified data leaves your environment.</p>
+              </div>
+            </div>
+            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+              <div class="adgc-card">
+                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                <p class="adgc-t">No upfront cost</p>
+                <p class="adgc-b">We are paid only when a licensing transaction closes, so our compensation is tied directly to your outcome.</p>
+              </div>
+            </div>
+            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+              <div class="adgc-card">
+                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></svg></span>
+                <p class="adgc-t">Ready to use, not raw</p>
+                <p class="adgc-b">We turn your records into documented, privacy-reviewed data products: a library, not a truckload of boxes. Ready-to-use data is worth more than raw.</p>
+              </div>
+            </div>
+            <div class="adgc-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+              <div class="adgc-card">
+                <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/></svg></span>
+                <p class="adgc-t">Led by a leading security and AI researcher</p>
+                <p class="adgc-b">Our AI and de-identification work is led by our data scientist, Dr. Sachin Shetty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="adgc-ctrl adgc-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="adgc-ctrl adgc-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="adgc-dots">
+          <button class="adgc-dot" type="button" aria-label="Go to slide 1" aria-current="true"></button>
+          <button class="adgc-dot" type="button" aria-label="Go to slide 2"></button>
+          <button class="adgc-dot" type="button" aria-label="Go to slide 3"></button>
+          <button class="adgc-dot" type="button" aria-label="Go to slide 4"></button>
+          <button class="adgc-dot" type="button" aria-label="Go to slide 5"></button>
+        </div>
+        <p class="adgc-live" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="bg-white pb-16 pt-4">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -217,6 +298,56 @@
     var mb=document.getElementById("mobile-btn"), mm=document.getElementById("mobile-menu");
     if(mb&&mm){ mb.addEventListener("click",function(){ mm.classList.toggle("hidden"); });
       mm.addEventListener("click",function(e){ if(e.target.tagName==="A") mm.classList.add("hidden"); }); }
+  })();
+
+  // value carousel
+  (function(){
+    "use strict";
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var roots = document.querySelectorAll(".adgc");
+    for(var r=0;r<roots.length;r++){ (function(root){
+      var track=root.querySelector(".adgc-track");
+      var slides=root.querySelectorAll(".adgc-slide");
+      var dots=root.querySelectorAll(".adgc-dot");
+      var live=root.querySelector(".adgc-live");
+      var vp=root.querySelector(".adgc-vp");
+      var n=slides.length, i=0, timer=null;
+      function go(idx){
+        i=(idx%n+n)%n;
+        track.style.transform="translateX("+(-i*100)+"%)";
+        for(var k=0;k<slides.length;k++){ slides[k].setAttribute("aria-hidden", k===i?"false":"true"); }
+        for(var d=0;d<dots.length;d++){ dots[d].setAttribute("aria-current", d===i?"true":"false"); }
+        if(live) live.textContent="Slide "+(i+1)+" of "+n;
+      }
+      function next(){ go(i+1); }
+      function prev(){ go(i-1); }
+      function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+      function start(){ if(reduce||n<2) return; stop(); timer=setInterval(next,6000); }
+      var pv=root.querySelector(".adgc-prev"), nx=root.querySelector(".adgc-next");
+      if(nx) nx.addEventListener("click",function(){ next(); start(); });
+      if(pv) pv.addEventListener("click",function(){ prev(); start(); });
+      for(var dd=0;dd<dots.length;dd++){ (function(k){ dots[k].addEventListener("click",function(){ go(k); start(); }); })(dd); }
+      root.addEventListener("mouseenter",stop);
+      root.addEventListener("mouseleave",start);
+      root.addEventListener("focusin",stop);
+      root.addEventListener("focusout",start);
+      root.addEventListener("keydown",function(e){
+        if(e.key==="ArrowLeft"){ prev(); start(); }
+        else if(e.key==="ArrowRight"){ next(); start(); }
+      });
+      var x0=null;
+      if(vp){
+        vp.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; stop(); },{passive:true});
+        vp.addEventListener("touchend",function(e){
+          if(x0===null) return;
+          var dx=e.changedTouches[0].clientX-x0;
+          if(Math.abs(dx)>40){ if(dx<0){ next(); } else { prev(); } }
+          x0=null; start();
+        },{passive:true});
+      }
+      document.addEventListener("visibilitychange",function(){ if(document.hidden){ stop(); } else { start(); } });
+      go(0); start();
+    })(roots[r]); }
   })();
   </script>
 </body>
