@@ -49,14 +49,14 @@
     .adgc-track{display:flex;align-items:center;transition:transform .5s cubic-bezier(.4,0,.2,1)}
     .adgc-slide{flex:0 0 100%;min-width:0}
     .adgc-img{display:block;width:100%;height:auto;border-radius:1rem}
-    .adgc-card{border:1px solid #e2e8f0;background:#fff;border-radius:1rem;padding:1.5rem;box-shadow:0 12px 34px -14px rgba(27,42,77,.18);min-height:16rem;display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;text-align:center}
-    .adgc-art{position:relative;border-radius:.85rem;overflow:hidden;background:linear-gradient(135deg,#eef1fe 0%,#dbe2fb 100%);aspect-ratio:16/10}
+    .adgc-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:1rem;padding:1.75rem;box-shadow:0 18px 44px -18px rgba(13,23,54,.55);min-height:16rem;display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;text-align:center;color:#fff;background:radial-gradient(120% 120% at 85% 12%,rgba(34,197,170,.5) 0%,rgba(34,197,170,0) 55%),linear-gradient(135deg,#2b2c63 0%,#233a85 44%,#1f5f70 100%)}
+    .adgc-art{position:relative;border-radius:.85rem;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);aspect-ratio:16/10}
     .adgc-art svg{display:block;width:100%;height:100%}
     .adgc-copy{display:flex;flex-direction:column;align-items:center}
-    .adgc-ico{display:grid;place-items:center;height:2.5rem;width:2.5rem;flex:none;border-radius:9999px;background:var(--dc-l);color:var(--dc-d);margin-bottom:.75rem}
-    .adgc-ico svg{height:1.3rem;width:1.3rem}
-    .adgc-t{font-family:Montserrat,Inter,sans-serif;font-weight:700;font-size:1.2rem;color:#0b1220;line-height:1.25}
-    .adgc-b{margin-top:.6rem;max-width:34rem;color:#475569;line-height:1.65;font-size:1rem}
+    .adgc-eye{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#f3b14e}
+    .adgc-t{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:1.3rem;color:#fff;line-height:1.2;margin-top:.5rem}
+    .adgc-bar{display:block;height:4px;width:3.5rem;border-radius:9999px;margin-top:.85rem;background:linear-gradient(90deg,#3651e7,#f3b14e)}
+    .adgc-b{margin-top:.85rem;max-width:34rem;color:#d4ddf2;line-height:1.65;font-size:1rem}
     @media(min-width:720px){.adgc-card{grid-template-columns:0.95fr 1.05fr;text-align:left;padding:1.75rem;gap:1.75rem}.adgc-copy{align-items:flex-start}}
     .adgc-ctrl{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;height:2.5rem;width:2.5rem;border-radius:9999px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.08);color:var(--dc-d);cursor:pointer;z-index:2}
     .adgc-ctrl:hover{background:var(--dc-l)}
@@ -157,8 +157,9 @@
                   </svg>
                 </div>
                 <div class="adgc-copy">
-                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                  <p class="adgc-eye">Asset Data Group</p>
                   <p class="adgc-t">You stay in control</p>
+                  <span class="adgc-bar" aria-hidden="true"></span>
                   <p class="adgc-b">You keep ownership and approve every deal. We prepare a de-identified copy of your operational workflow, and nothing moves forward without your written approval.</p>
                 </div>
               </div>
@@ -180,8 +181,9 @@
                   </svg>
                 </div>
                 <div class="adgc-copy">
-                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></svg></span>
+                  <p class="adgc-eye">Asset Data Group</p>
                   <p class="adgc-t">Ready to use, not raw</p>
+                  <span class="adgc-bar" aria-hidden="true"></span>
                   <p class="adgc-b">We turn your records into documented, privacy-reviewed products: a library, not a truckload of boxes. Ready-to-use is worth more than raw.</p>
                 </div>
               </div>
@@ -198,8 +200,9 @@
                   </svg>
                 </div>
                 <div class="adgc-copy">
-                  <span class="adgc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/></svg></span>
+                  <p class="adgc-eye">Asset Data Group</p>
                   <p class="adgc-t">Led by a leading security and AI researcher</p>
+                  <span class="adgc-bar" aria-hidden="true"></span>
                   <p class="adgc-b">Our AI and de-identification work is led by Dr. Sachin Shetty, a cybersecurity and AI researcher.</p>
                 </div>
               </div>
