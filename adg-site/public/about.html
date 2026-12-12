@@ -335,8 +335,6 @@
       if(nx) nx.addEventListener("click",function(){ next(); start(); });
       if(pv) pv.addEventListener("click",function(){ prev(); start(); });
       for(var dd=0;dd<dots.length;dd++){ (function(k){ dots[k].addEventListener("click",function(){ go(k); start(); }); })(dd); }
-      root.addEventListener("mouseenter",stop);
-      root.addEventListener("mouseleave",start);
       root.addEventListener("focusin",stop);
       root.addEventListener("focusout",start);
       root.addEventListener("keydown",function(e){
