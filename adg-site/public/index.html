@@ -69,7 +69,7 @@
     .adgc-dot:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
     .adgc-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:640px){.adgc{padding:0 2.25rem}.adgc-card{padding:1.75rem 1.1rem}.adgc-t{font-size:1.1rem}.adgc-b{font-size:.95rem}}
-    @media(prefers-reduced-motion:reduce){.adgc-track{transition:none}}
+    /* carousel autoplay is intentionally kept on for reduce-motion users too */
     /* branded check bullets (slide palette) */
     .adg-chk{display:flex;align-items:center;gap:.6rem;color:#334155;font-weight:500}
     .adg-chk i{display:grid;place-items:center;height:1.4rem;width:1.4rem;flex:none;border-radius:9999px;color:#fff;box-shadow:0 2px 6px -1px rgba(13,23,54,.35)}
@@ -662,7 +662,7 @@
       function next(){ go(i+1); }
       function prev(){ go(i-1); }
       function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-      function start(){ if(reduce||n<2) return; stop(); timer=setInterval(next,6000); }
+      function start(){ if(n<2) return; stop(); timer=setInterval(next,6000); }
       var pv=root.querySelector(".adgc-prev"), nx=root.querySelector(".adgc-next");
       if(nx) nx.addEventListener("click",function(){ next(); start(); });
       if(pv) pv.addEventListener("click",function(){ prev(); start(); });
