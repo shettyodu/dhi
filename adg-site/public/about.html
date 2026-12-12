@@ -330,7 +330,7 @@
       function next(){ go(i+1); }
       function prev(){ go(i-1); }
       function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-      function start(){ if(n<2) return; stop(); timer=setInterval(next,6000); }
+      function start(){ if(n<2) return; stop(); timer=setInterval(next,4000); }
       var pv=root.querySelector(".adgc-prev"), nx=root.querySelector(".adgc-next");
       if(nx) nx.addEventListener("click",function(){ next(); start(); });
       if(pv) pv.addEventListener("click",function(){ prev(); start(); });
